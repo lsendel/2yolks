@@ -1,3 +1,4 @@
+import { analyticsConsentHtml } from './analyticsConsent';
 import { renderToString } from 'react-dom/server';
 
 // Re-exported for the worker's JSON feed route (same per-recipe language
@@ -187,7 +188,7 @@ function shell(body: string, { title, alternates = [], jsonLd, noindex = false, 
     <style>${DESIGN_SYSTEM_CSS}</style>
     ${ANALYTICS_BEACON}
   </head>
-  <body>${header}${body}${footer}${searchSheet}${mobileTabs}<script>${THEME_CLIENT_SCRIPT}</script><script>${GLOBAL_CHROME_SCRIPT}</script></body>
+  <body>${header}${body}${footer}${searchSheet}${mobileTabs}<script>${THEME_CLIENT_SCRIPT}</script><script>${GLOBAL_CHROME_SCRIPT}</script>${analyticsConsentHtml(lang)}</body>
 </html>`;
 }
 
