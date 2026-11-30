@@ -33,7 +33,7 @@ const esc = (s: string) =>
 
 /** HTML + inline script appended to the page shell. */
 export function analyticsConsentHtml(lang: string): string {
-  const c = COPY[lang] ?? COPY.en;
+  const c = COPY[lang] ?? COPY.en!;
   const cfg = JSON.stringify({ id: GA_MEASUREMENT_ID, key: GA_CONSENT_KEY, hosts: GA_PROD_HOSTS }).replace(/</g, '\\u003c');
   const privacyHref = lang === 'en' ? '/privacy' : `/${lang}/privacy`;
   return (
