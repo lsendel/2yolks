@@ -402,6 +402,9 @@ describe('UX Phase 5 — Growth Loops (S4, S9, S12, Q6)', () => {
     expect(missRes.status).toBe(200);
     const missHtml = await missRes.text();
     expect(missHtml).toContain('/account/recipes/new?prompt=vegetarian%20lasagna');
+    // A gap only counts as popular after MIN_SEARCH_GAP_COUNT (3) misses; two more make three.
+    await app.request(`${ORIGIN}/search?q=vegetarian+lasagna`, {}, makeEnv());
+    await app.request(`${ORIGIN}/search?q=vegetarian+lasagna`, {}, makeEnv());
 
     // Insert adversarial junk alongside real search gap
     await DB.prepare("INSERT INTO search_gap_logs (query, locale) VALUES ('https://spam.example/x', 'en'), ('<script>alert(1)</script>', 'en'), ('chickpea curry', 'en')").run();
