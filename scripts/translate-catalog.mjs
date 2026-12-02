@@ -307,6 +307,14 @@ function buildRecipeContext(src) {
   return { ingDescriptors, stepDescriptors, mapOut };
 }
 
+// Spanish and French titles use sentence case. Flags titles that look English Title Cased.
+const TITLE_CASE_LOWER = new Set(['de', 'del', 'la', 'le', 'les', 'el', 'los', 'las', 'y', 'et', 'con', 'au', 'aux', 'du', 'des', 'al', 'en', 'a', 'à', 'para', 'pour', 'o', 'ou', 'e', 'sin', 'sans', 'por', 'un', 'une', 'una', 'estilo', 'façon']);
+function looksTitleCased(title, lang) {
+  if (lang !== 'es' && lang !== 'fr') return false;
+  const words = String(title).split(/\s+/).slice(1);
+  return words.filter((w) => /^\p{Lu}/u.test(w) && !TITLE_CASE_LOWER.has(w.toLowerCase())).length >= 2;
+}
+
 async function translateAndReviewGroup(apiKey, src, targetCountry, targetLangs) {
   const srcName = LANG_FULL[src.lang] ?? src.lang;
   const targetDesc = targetLangs.map((l) => `${l} (${LANG_FULL[l] ?? l})`).join(' and ');
@@ -322,6 +330,7 @@ async function translateAndReviewGroup(apiKey, src, targetCountry, targetLangs) 
     '4. Allergens: translate allergen terms with their canonical word so allergen checks pass (egg->huevo/oeuf, milk/butter/cream/cheese->leche/mantequilla/crema/queso or lait/beurre/crème/fromage, wheat/flour->trigo/harina or blé/farine, peanut->cacahuate/cacahuète, soy->soya/soja, shrimp->camarón/crevette, sesame->sésamo/ajonjolí/sésame).',
     '5. Steps: preserve EVERY {i:...}, {t:...}, and {d:...} token CHARACTER-FOR-CHARACTER inside natural target sentences, and keep EVERY number in requiredNumbersOutsideTokens as matching Arabic digits (never spell numbers as words).',
     '6. Keep intro warm and concise (or null if source intro is null).',
+    '7. Title casing: for es and fr, write the title in sentence case. Capitalize only the first word and proper nouns or brand names (for example "Pan francés de calabaza con mantequilla", not "Pan Francés de Calabaza con Mantequilla"). Do not copy the English Title Case.',
   ].join('\n');
 
   const reviewSys = [
@@ -509,6 +518,9 @@ if (mode === 'generate') {
     const outByLang = await translateAndReviewGroup(apiKey, src, targetCountry, targetLangs);
     for (const targetLang of targetLangs) {
       const out = outByLang[targetLang];
+      if (looksTitleCased(out.title, targetLang)) {
+        console.warn(`WARNING: ${targetLang} title looks Title Cased, review before applying: "${out.title}"`);
+      }
       let baseSlug = slugify(out.title) || `recipe-${orig.recipe_id.slice(0, 6)}`;
       let slug = baseSlug;
       if (takenSlugs.has(`${targetCountry}:${targetLang}:${slug}`) || !SLUG_PATTERN.test(slug)) {
