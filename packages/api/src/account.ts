@@ -355,6 +355,9 @@ function rawLineCount(v: string): number {
   return v.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).length;
 }
 
+/** A zero-result query must be logged at least this many times before it is shown as a "popular" gap. */
+export const MIN_SEARCH_GAP_COUNT = 3;
+
 /** Load sanitized top zero-result search queries from search_gap_logs (tolerating sparse D1 schemas). */
 export async function loadTopSearchGaps(
   db: D1Database,
@@ -381,13 +384,14 @@ export async function loadTopSearchGaps(
   };
   try {
     const localRows = await db
-      .prepare('SELECT query, COUNT(*) AS cnt, MAX(created_at) AS latest FROM search_gap_logs WHERE locale = ? GROUP BY lower(trim(query)) ORDER BY cnt DESC, latest DESC LIMIT 30')
-      .bind(lang)
+      .prepare('SELECT query, COUNT(*) AS cnt, MAX(created_at) AS latest FROM search_gap_logs WHERE locale = ? GROUP BY lower(trim(query)) HAVING COUNT(*) >= ? ORDER BY cnt DESC, latest DESC LIMIT 30')
+      .bind(lang, MIN_SEARCH_GAP_COUNT)
       .all<{ query: string }>();
     acceptRows(localRows.results ?? []);
     if (out.length < limit) {
       const anyRows = await db
-        .prepare('SELECT query, COUNT(*) AS cnt, MAX(created_at) AS latest FROM search_gap_logs GROUP BY lower(trim(query)) ORDER BY cnt DESC, latest DESC LIMIT 30')
+        .prepare('SELECT query, COUNT(*) AS cnt, MAX(created_at) AS latest FROM search_gap_logs GROUP BY lower(trim(query)) HAVING COUNT(*) >= ? ORDER BY cnt DESC, latest DESC LIMIT 30')
+        .bind(MIN_SEARCH_GAP_COUNT)
         .all<{ query: string }>();
       acceptRows(anyRows.results ?? []);
     }
