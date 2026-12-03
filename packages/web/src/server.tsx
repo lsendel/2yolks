@@ -15,6 +15,19 @@ export function escapeHtml(text: string): string {
     .replace(/"/g, '&quot;');
 }
 
+/** Search engines cut <meta name="description"> near 155-160 characters.
+ * Recipe intros run up to ~780, so trim at a word boundary and add an
+ * ellipsis. og:description keeps the full text. */
+export const META_DESCRIPTION_MAX = 155;
+export function metaDescription(text: string): string {
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (t.length <= META_DESCRIPTION_MAX) return t;
+  const cut = t.slice(0, META_DESCRIPTION_MAX - 1);
+  const at = cut.lastIndexOf(' ');
+  const base = (at > META_DESCRIPTION_MAX * 0.6 ? cut.slice(0, at) : cut).replace(/[\s,;:.\-–—]+$/, '');
+  return `${base}…`;
+}
+
 /** JSON.stringify safe for inline <script>: escapes </script> breakouts. */
 export function safeJsonLd(value: object): string {
   return JSON.stringify(value)
@@ -177,7 +190,7 @@ function shell(body: string, { title, alternates = [], jsonLd, noindex = false, 
     <meta property="og:url" content="${escapeHtml(og.url)}" />
     <meta property="og:locale" content="${escapeHtml(og.locale)}" />
     ${ogAlternates}
-    ${og.description ? `<meta property="og:description" content="${escapeHtml(og.description)}" /><meta name="description" content="${escapeHtml(og.description)}" />` : ''}
+    ${og.description ? `<meta property="og:description" content="${escapeHtml(og.description)}" /><meta name="description" content="${escapeHtml(metaDescription(og.description))}" />` : ''}
     ${og.image ? `<meta property="og:image" content="${escapeHtml(og.image)}" />${og.imageWidth ? `<meta property="og:image:width" content="${og.imageWidth}" />` : ''}${og.imageHeight ? `<meta property="og:image:height" content="${og.imageHeight}" />` : ''}${og.imageAlt ? `<meta property="og:image:alt" content="${escapeHtml(og.imageAlt)}" />` : ''}` : ''}
     <meta name="twitter:card" content="${og.image ? 'summary_large_image' : 'summary'}" />
     <meta name="twitter:title" content="${escapeHtml(og.title)}" />
