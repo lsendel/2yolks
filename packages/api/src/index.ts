@@ -1508,6 +1508,23 @@ app.get('/api/admin/zeluto', (c) => {
 // Fail-closed: with no keys configured the mount answers 503. See mcp.ts.
 app.route('/api/admin/mcp', mcpApp);
 
+/** Router paths are strict, so a pasted /about/ or /us/recipes/foo/ 404s.
+ * Runs only after no route and no static asset matched (see notFound), so
+ * routes that exist with a trailing slash (/us/) are never touched.
+ * Returns the slashless same-origin path, or null when no redirect applies:
+ * non-GET/HEAD, root, /api, and file-like last segments (sitemap.xml, images). */
+export function trailingSlashRedirectPath(method: string, path: string): string | null {
+  if (method !== 'GET' && method !== 'HEAD') return null;
+  if (!path.endsWith('/') || path === '/') return null;
+  // Collapse leading slashes so the Location can never be protocol-relative.
+  const clean = '/' + path.replace(/^\/+/, '').replace(/\/+$/, '');
+  if (clean === '/') return null;
+  if (clean === '/api' || clean.startsWith('/api/')) return null;
+  const last = clean.slice(clean.lastIndexOf('/') + 1);
+  if (last.includes('.')) return null;
+  return clean;
+}
+
 app.all('/api/*', (c) => c.json({ error: 'not found' }, 404));
 
 // Everything else falls through to static assets (JS/CSS/images), which 404
@@ -1516,6 +1533,21 @@ app.notFound(async (c) => {
   const res = await c.env.ASSETS.fetch(c.req.raw);
   if (res.status !== 404) return res;
   if (c.req.path.startsWith('/api/')) return res;
+  const slashless = trailingSlashRedirectPath(c.req.method, c.req.path);
+  if (slashless) {
+    // Redirect only when the slashless URL is a real page, so unknown paths
+    // (/zz/, wave-0 /gb/) keep their direct 404 instead of a pointless hop.
+    const url = new URL(c.req.url);
+    const target = `${slashless}${url.search}`;
+    let ctx: Parameters<typeof app.fetch>[2];
+    try {
+      ctx = c.executionCtx;
+    } catch {
+      ctx = undefined;
+    }
+    const probe = await app.fetch(new Request(new URL(target, url.origin), { method: 'GET', headers: c.req.raw.headers }), c.env, ctx);
+    if (probe.status !== 404) return c.redirect(target, 301);
+  }
   return c.html(renderNotFound(), 404, { 'x-robots-tag': 'noindex' });
 });
 
