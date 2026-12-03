@@ -1535,8 +1535,18 @@ app.notFound(async (c) => {
   if (c.req.path.startsWith('/api/')) return res;
   const slashless = trailingSlashRedirectPath(c.req.method, c.req.path);
   if (slashless) {
+    // Redirect only when the slashless URL is a real page, so unknown paths
+    // (/zz/, wave-0 /gb/) keep their direct 404 instead of a pointless hop.
     const url = new URL(c.req.url);
-    return c.redirect(`${slashless}${url.search}`, 301);
+    const target = `${slashless}${url.search}`;
+    let ctx: Parameters<typeof app.fetch>[2];
+    try {
+      ctx = c.executionCtx;
+    } catch {
+      ctx = undefined;
+    }
+    const probe = await app.fetch(new Request(new URL(target, url.origin), { method: 'GET', headers: c.req.raw.headers }), c.env, ctx);
+    if (probe.status !== 404) return c.redirect(target, 301);
   }
   return c.html(renderNotFound(), 404, { 'x-robots-tag': 'noindex' });
 });
