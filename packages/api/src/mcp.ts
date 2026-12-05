@@ -411,7 +411,7 @@ const TOOLS: ToolDef[] = [
   {
     name: 'recipes.set_credit',
     description:
-      "Admin-only, curated recipes only: set the public credit name (recipes.author_name; the /cooks slug is derived from it) and/or run a guarded literal text replace (intro of every locale incl. published, and the name of the recipe's source) for an explicit id list (max 100). Args: ids[], authorName?, replace? {from,to}, op? ('apply' default | 'restore'), snapshot (restore only). Refuses user-owned recipes, unknown ids, and sources shared with recipes outside the id list. Dry-runs unless confirmed: true; both the dry run and the live call return a `snapshot` of the exact previous values, and the audit row stores it, so op:'restore' with that snapshot rolls the change back. Nothing is deleted, no locale changes status, and translation review stamps are untouched (a credit-name edit does not change translated content).",
+      "Admin-only, curated recipes only: set the public credit name (recipes.author_name; the /cooks slug is derived from it) and/or run a guarded literal text replace (intro of every locale incl. published, and the name of the recipe's source) for an explicit id list (max 50). Args: ids[], authorName?, replace? {from,to}, op? ('apply' default | 'restore'), snapshot (restore only). Refuses user-owned recipes, unknown ids, and sources shared with recipes outside the id list. Dry-runs unless confirmed: true; both the dry run and the live call return a `snapshot` of the exact previous values, and the audit row stores it, so op:'restore' with that snapshot rolls the change back. Nothing is deleted, no locale changes status, and translation review stamps are untouched (a credit-name edit does not change translated content).",
     role: 'admin',
     inputSchema: {
       type: 'object',
@@ -1744,7 +1744,8 @@ async function callSourcesUpdate(ctx: CallCtx, args: Record<string, unknown>): P
   return { status: 200, data: { id, updated } };
 }
 
-const SET_CREDIT_MAX_IDS = 100;
+// 50, not 100: the shared-source check binds the id list twice (IN + NOT IN) and D1 allows 100 bound parameters per query.
+const SET_CREDIT_MAX_IDS = 50;
 
 type CreditSnapshot = {
   recipes: { id: string; authorName: string | null }[];
