@@ -74,6 +74,14 @@
       "field": "title,ingredients,steps",
       "resolution": "fixed",
       "summary": "Tightened Wave 2 culinary terminology ('queso cottage' in ES, 'à chair farineuse (type russet)' and 'préparation pour gâteau nature (ou à la vanille)' in FR)."
+    },
+    {
+      "recipe_id": "77 recipes (all es and fr intros that named the cook)",
+      "locale": "us/es,us/fr",
+      "severity": "info",
+      "field": "intro",
+      "resolution": "fixed",
+      "summary": "2026-12-05 re-review after the credit name change: 154 es/fr intros changed only by 'Sam Telesco' -> 'Sam T' (Luis approved the short form 2026-12-04). Checked by AI agent diff: every changed draft differs from the previous text in the intro field alone, and the intro equals the old text with that one string replaced; title, ingredients and steps are byte-identical. Surrounding grammar still reads correctly ('Sam T compartio esta...', 'Sam T a partage cette...'). Hashes re-bound for these 154 entries only. AI agent review, not a human or native-speaker review."
     }
   ],
   "reviews": [
@@ -81,7 +89,7 @@
       "recipe_id": "03b855e4",
       "country": "us",
       "lang": "es",
-      "content_sha256": "f89fdb351bdd2b0ed6dccb02f7a519f1acebfd38a09c428f743b39edb52d3c7e",
+      "content_sha256": "b14adaf6c70a5fb5d75df82ac8be5372942c30f8b79e13f1a55a30bae6ad6f30",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -89,7 +97,7 @@
       "recipe_id": "03b855e4",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "5d2041984c119c70b5b7f807d91dd12a546b181e812f8f788395c99eff9e3fd9",
+      "content_sha256": "741d01398183ea5bb3a426f1b440af50d30b6f7027d8989a6b5a8aaf79cc6b81",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -97,7 +105,7 @@
       "recipe_id": "074ef1e9",
       "country": "us",
       "lang": "es",
-      "content_sha256": "41f11a2f0592dd331aadf9b788e4e576953639deded490ee58bbd49795eecd8e",
+      "content_sha256": "86ce54ef4ddfb54fc9520f843dd35352026de684fa4111f3db81e6d4b8704998",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -105,7 +113,7 @@
       "recipe_id": "074ef1e9",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "b8aeaeecfa717e8a7767b64b1c38c2676926cfdc96f5fba68a8fc204f6700e16",
+      "content_sha256": "825550f352d922eda8bc15212a5bc4ed05d45c8e75d61ed51f0674748b00dd9a",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -113,7 +121,7 @@
       "recipe_id": "0a1655c2",
       "country": "us",
       "lang": "es",
-      "content_sha256": "04a410a16e8f3a6d38473e43f0c1f81c0bb835beb4c04ac14c492839a3146959",
+      "content_sha256": "7c971a1b7e60bae68a2133e93a27de960c9a993bea6743f73e6bdd7d17e50517",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -121,7 +129,7 @@
       "recipe_id": "0a1655c2",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "f2de7371ae33ac636af44fa731c3e432a525c5e618280bd862e790494499710e",
+      "content_sha256": "15da03b28bf8de3f7171c3fae1468bdcb60f8ee83ff3656ee1f9c9073c50f74e",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -145,7 +153,7 @@
       "recipe_id": "0c633924",
       "country": "us",
       "lang": "es",
-      "content_sha256": "0428bf8d316dc061d1a50138109b57b31b92ab4e11e145f9aefde4e1e3a97c96",
+      "content_sha256": "0bd04b8f94afcaad7d0d7b6c6d43c4bc7ff5b1fc5644c5e8d2a2237468b2bce9",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -153,7 +161,7 @@
       "recipe_id": "0c633924",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "976701a95bc6bbe46d5c341f8932a40c9f301191babd64f6ea2a3ee07bec987d",
+      "content_sha256": "5a278e62299e25d2c65a10e8741745feed8927da6fe6b5d9f482f991eb892bf5",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -161,7 +169,7 @@
       "recipe_id": "10087f4c",
       "country": "us",
       "lang": "es",
-      "content_sha256": "c43d91a9bc4d7a1e7a23375430ccd4f5f4d9f73fde372a4f787546a90ae8ff9b",
+      "content_sha256": "2870b3d7e98ca85819ddd146f0f59a984c31b359df62617978c423d74e93b975",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -169,7 +177,7 @@
       "recipe_id": "10087f4c",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "a3664f3feea3b598f1fc7359446c6c53825a9814a2ba6d65f44a1471c462da1d",
+      "content_sha256": "1a6fbefb37e638333d15e2f0d4b6699af7d24d945d859a3cadb8cf0c9e3e33ef",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -177,7 +185,7 @@
       "recipe_id": "1250259b",
       "country": "us",
       "lang": "es",
-      "content_sha256": "e71679a7c51729f692e6fba71f07411fd4c6990c554d9b2fcf82323990dd48f1",
+      "content_sha256": "476ef41ae2f4c25e7c515b37ebd114dc6b8d7ace2afae38613ba103b63f8e972",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -185,7 +193,7 @@
       "recipe_id": "1250259b",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "ef62a437eb1afe009e51246f09ee18f6f64022e886a3ed344d21247dadef52c5",
+      "content_sha256": "c8ab23b48c80f33b4225c3416298b5486385516fe5fe3aa4250c12423c12aeaa",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -193,7 +201,7 @@
       "recipe_id": "15568a3e",
       "country": "us",
       "lang": "es",
-      "content_sha256": "bdfa01d18666de0c6004f84ed58b814113c8c2ddd30d036e58bde5ae8a201152",
+      "content_sha256": "0adf781bce537c9b7a044369a4db6a131cd6d41960a002b9fed2cbabf59fae9c",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -201,7 +209,7 @@
       "recipe_id": "15568a3e",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "bf146f884e5461566a6d6c3f852f0f55beb376d5937386d5717da648dcd55839",
+      "content_sha256": "e571698ebddcbc79cbfcbeebe1a2d91b6e4d3be4139bf80e0f1a9cb77365bba4",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -209,7 +217,7 @@
       "recipe_id": "173fe3cc",
       "country": "us",
       "lang": "es",
-      "content_sha256": "93ed163a57d4a0a147986b522858af84ac8af4d7dc7cf997402d2993485ccf46",
+      "content_sha256": "2283c475eda7d4bfdc9fc78896e11b0f1040243d5e874223e96129a88b9a89a2",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -217,7 +225,7 @@
       "recipe_id": "173fe3cc",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "45cbe19c228a75f8ec8c1157e0678ac154ab88d6aeb6b998a0480bfc39409500",
+      "content_sha256": "99e0c188d020a60b74965d1bab37a08c93b8bc9681449de63c438cabd9daf00a",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -225,7 +233,7 @@
       "recipe_id": "1867f697",
       "country": "us",
       "lang": "es",
-      "content_sha256": "2b374d3cbe0a3a94dd4d0bb179320cb7c5987139d7cd0d307c0465a53b743207",
+      "content_sha256": "bbaaade32334dd5b06ad40840f063116601adff3e42be5b9eab358bc425cfeb5",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -233,7 +241,7 @@
       "recipe_id": "1867f697",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "ac9a3b3faa64df44212bc2cc09d2fc2ca6dc2406a8ff7eed5a3d10d6dfb2af9a",
+      "content_sha256": "2a5cab6e04657fe14d87ca2249761beb47e90703137b97ab8eb4926de33d2183",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -241,7 +249,7 @@
       "recipe_id": "1c048512",
       "country": "us",
       "lang": "es",
-      "content_sha256": "ac4086c7d3a39e52e537218eb6b65899939dfef6241c49adffcf8c4840e5450f",
+      "content_sha256": "30ae91af98e682fd8cc5b469e0f6cce97f8f689838ef9a3bb5276db04365ed8f",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -249,7 +257,7 @@
       "recipe_id": "1c048512",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "f3a84c3b13705992be92842b857b551d9e1eb3fb611cf679640a63d5fbae1cf6",
+      "content_sha256": "9475032752861748d29d8522e38237618457f96f81e969fbd2e31e53d7ee4ada",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -257,7 +265,7 @@
       "recipe_id": "1cc2de05",
       "country": "us",
       "lang": "es",
-      "content_sha256": "a6ef760c12937886fc85092a344c34b27139df8d0e3e1ceb4bea4538ad9eb2f2",
+      "content_sha256": "04722e3a4f4735f0af2e5c6b45483a168941545d5ac5f00fc4fbf0c9e7c974cd",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -265,7 +273,7 @@
       "recipe_id": "1cc2de05",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "d27193926357412d8b06b3c31dd1ef57bc8522ec8072f29ae93e58dff706f9ae",
+      "content_sha256": "8d2df08800257577b84346812c5dc6e58a2a47131f10d229ba3e21fe7cfa557b",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -273,7 +281,7 @@
       "recipe_id": "1e991822",
       "country": "us",
       "lang": "es",
-      "content_sha256": "09bb7f655ce9511cf1f0790b0e4092134b3a0a0b864a311b11b6556b8834a928",
+      "content_sha256": "141651577c0dd93e7c50d88e154c143fa326bd3fd3931a72ed2cd2c4b397ad4d",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -281,7 +289,7 @@
       "recipe_id": "1e991822",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "77fd0936b7786b26a93006acecb9a24b12db6f568b4bd66cbaf3601001a5334c",
+      "content_sha256": "48b96a74a10fd2266db2c451f9def2e307123058f041a3f4f5c3745dc789ec53",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -305,7 +313,7 @@
       "recipe_id": "22862fe8",
       "country": "us",
       "lang": "es",
-      "content_sha256": "dda3a7bb9559b7db0cdc377aa0c13d31ff8b90e6a5f02f68bdffabcbb3ad1b93",
+      "content_sha256": "afcd51121419149ff3a71bb2c03d9fb847d94afe0a7ddb9c4ae9e8e6ecaad955",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -313,7 +321,7 @@
       "recipe_id": "22862fe8",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "ce4b08976ff62240ef2eccfce11192061f7b82266c3e2e8f526256caabae5e5f",
+      "content_sha256": "bf273e9c2a92dd55afab74a09315ec5a8173b26962ded1a8af650161d080b624",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -321,7 +329,7 @@
       "recipe_id": "22d307a4",
       "country": "us",
       "lang": "es",
-      "content_sha256": "8cfb72ba9bc293ed4be64ca89e57e123f714a2f30370f025a324b7ee9e25445d",
+      "content_sha256": "be736a7d54f22ed23e5166ec98045774690816cd087ee51c206f0386968841eb",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -329,7 +337,7 @@
       "recipe_id": "22d307a4",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "bab90e970a9746b6c20c52c4e4c34b4b0d67a461cd1033d32fb5b0c8b5ebddbc",
+      "content_sha256": "678abeca80518be66b271d0e83a333244e0436a70616cbbcf7d01feda081f739",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -353,7 +361,7 @@
       "recipe_id": "259b0b74",
       "country": "us",
       "lang": "es",
-      "content_sha256": "b8b50cfa6fe53139677b963b4602f33548c591d41cbcaa77e2ef0d778c721799",
+      "content_sha256": "df31f1789a501e346c5b3af42ef14c425a43f8cc9c624a375d8f574635942310",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -361,7 +369,7 @@
       "recipe_id": "259b0b74",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "58e8cbd267b150a5f12db46cceb34322f28331dc5cd9f4e5b565a32e1255a10d",
+      "content_sha256": "15a81c47e4056f9bb5a29ce05113b9208d27a8ea8b79cdcebc1dcc3776834f43",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -369,7 +377,7 @@
       "recipe_id": "282bc8b0",
       "country": "us",
       "lang": "es",
-      "content_sha256": "72ab4659c2d9a195a13848e211728337d6845acbfc8df05fb0ae0794535a80f2",
+      "content_sha256": "c6c03d38d57ae924417ec71a60cce75bbcd4ceec3bfe956718e26830bfba4eda",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -377,7 +385,7 @@
       "recipe_id": "282bc8b0",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "54a67d6167b2d2c80c457c4f851fe93d055411574a572b721f95e1bce94efaa0",
+      "content_sha256": "63542f7b1ec49b58d19255707048deb2258ea2b8edb6d29e9923e8e9417ee692",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -385,7 +393,7 @@
       "recipe_id": "2ae1220c",
       "country": "us",
       "lang": "es",
-      "content_sha256": "c36125314ec4f3d83380642175948a14fb84b1e318d36e601f336478de9f3a4c",
+      "content_sha256": "d32a5db62830f998d9624b1dfea547acd6e290c92d08032153a82ecbb79ab79b",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -393,7 +401,7 @@
       "recipe_id": "2ae1220c",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "65f8e8aecce5d8c8aede98d00771d760ac79bb1f75235929a48a4d8340e27bb6",
+      "content_sha256": "5a421f024b3ee46c32158b4eeb0fa7eb8a7287c0e69e724c5a86c8af7dafad3a",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -417,7 +425,7 @@
       "recipe_id": "2e4b8fdd",
       "country": "us",
       "lang": "es",
-      "content_sha256": "c873db49564a8ea402cb539724b1029a859203505a5dc234acc2b92a7c5188bb",
+      "content_sha256": "584545f65b6c2d31127e24b313397f48990013eba79a0347a3b9dc580df1a277",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -425,7 +433,7 @@
       "recipe_id": "2e4b8fdd",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "2ae1a36239b82449e4c467877e6e771cee9ac8d8cf6d1169b4afe5fe84304e7e",
+      "content_sha256": "9f901b2f03e717422c7b85f8d8a8569ca065d6b22e76a51b5c6180d85ce8716f",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -433,7 +441,7 @@
       "recipe_id": "2fa5cc78",
       "country": "us",
       "lang": "es",
-      "content_sha256": "bf74821d474feed7884dacf129a4a1760acacddae17e60fdb274af445b6e704e",
+      "content_sha256": "223fc6be768a22c91b32acccbb7d3aef350b1a3131379950d726d402336e7356",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -441,7 +449,7 @@
       "recipe_id": "2fa5cc78",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "d7cdc61551386a546d89d0facb116d65bdc29af8342e31deebaf11700cd1da18",
+      "content_sha256": "3240bf64d0e4930e826cc007c241f2661b69c0e98e0bd52a63b5f2776e504aec",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -449,7 +457,7 @@
       "recipe_id": "3791784d",
       "country": "us",
       "lang": "es",
-      "content_sha256": "f2f0eee5e6566989cf5f2b70f40ebb06ccb2243511aeb1068ba3f41e994e6d49",
+      "content_sha256": "d8f608cc8a7fdc1f7f9e5bf86f052c0545ee20be5743fe45c44e73d82cc765c5",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -457,7 +465,7 @@
       "recipe_id": "3791784d",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "2772465169233fb0bad205763f0a363a29d0aec00b7c11462ddf81b88b877f31",
+      "content_sha256": "376a03cbcada3969989ce75b9cce1542a088ff8c143ab97f63e1f967d55fb007",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -481,7 +489,7 @@
       "recipe_id": "38b23a02",
       "country": "us",
       "lang": "es",
-      "content_sha256": "6d255b533a639ae58f360ed94701457e43c1a2d95a6753ecd98a622fe941b496",
+      "content_sha256": "0d42f11415d1326c5cd8de4a6fbc83b1d10d3259ddeed4a9e0e03aa8e688c829",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -489,7 +497,7 @@
       "recipe_id": "38b23a02",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "c469a46627c817b24cc21d36c1b2c1978f939f88bdfd3ba9f65e5ad063d71e0f",
+      "content_sha256": "b85819e479f15e95d0c79d8fac2d3cda4ef8cd4ffb70d4e3aa8dca70346b0141",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -545,7 +553,7 @@
       "recipe_id": "42e16f96",
       "country": "us",
       "lang": "es",
-      "content_sha256": "9efdbd9e2711738e28c05509db17975ecd20252d219b0d6c686fba185b425d1b",
+      "content_sha256": "27df62ec58ced886ec48f4c1b45da60a2da949d6a2b2ca39d49c56ecc67d422c",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -553,7 +561,7 @@
       "recipe_id": "42e16f96",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "81e254dfeeb064aefbe23d2ba0e9fb6861b2cbf397b2fc2c73a9dc1865c960f6",
+      "content_sha256": "56f7aa26615b2758cf90ed89821b10627cd9e85ef5ddcc684cbfac614cc98184",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -561,7 +569,7 @@
       "recipe_id": "441e8377",
       "country": "us",
       "lang": "es",
-      "content_sha256": "cfd7b0cef8ed67fa5a3b6a1eeb9c6401cbc4dd0d9d33eda5275a449e2c7d2cdc",
+      "content_sha256": "049414776cb34cc5d5a7497d236e85b0d1a50920b151b37d0f45d117b25b467f",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -569,7 +577,7 @@
       "recipe_id": "441e8377",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "77e2cb778652eecc89c0da09d9de5886946e8a7aed6c830c5e1d743a5949cc1d",
+      "content_sha256": "984744fc1e79a3bc5ee6a1b9093503813202b23da56cdb57485933320f485f68",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -577,7 +585,7 @@
       "recipe_id": "47175e44",
       "country": "us",
       "lang": "es",
-      "content_sha256": "ebce080520f0dab5c9200e7f34f783b8afacc351df76f9d17c314600d3e042b9",
+      "content_sha256": "1cf579cac82a77e78f67eedf49d93402d2c723db9fe80cdc5a4396f54872f7a6",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -585,7 +593,7 @@
       "recipe_id": "47175e44",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "30710d582b72dcc03cad28530709ed097837ac21522d1b9ca0d3e743e784228e",
+      "content_sha256": "68fc81bbc01289eb8af2d34a26f4443788472478b580bd3dfa70d46745dedb33",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -609,7 +617,7 @@
       "recipe_id": "48456ea7",
       "country": "us",
       "lang": "es",
-      "content_sha256": "9c524234aa23cf79cfa77ecbb12e5c332bada0d22e29e65d2feb93f716268e92",
+      "content_sha256": "dcc308966f2a333832e4a60e1362641431c39ec3cc52a9fb83b1a98db21a21c3",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -617,7 +625,7 @@
       "recipe_id": "48456ea7",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "9a65978befdeb4185b1c5e1ed2ecc623d249dc9347b62913ffcd7d5698667a92",
+      "content_sha256": "03ed38cfbabcd3a99ae066cc0cfbdcf6cb317bad966486c451c58493f7a06361",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -625,7 +633,7 @@
       "recipe_id": "4c1da41c",
       "country": "us",
       "lang": "es",
-      "content_sha256": "c50dc56cd67f0e87f7ab86f284169a62851d0ebbdc8f3b7d60f56ef6aaad1e1f",
+      "content_sha256": "f52a6140345f2a31fce1982bcedbc6c5576d1d856880914907a2fd7f68bd6acf",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -633,7 +641,7 @@
       "recipe_id": "4c1da41c",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "963e6076aa3ff4cae89e58da91a3365be88a930286f64e51aa70ce8477b4e27b",
+      "content_sha256": "5657538814a0f022314f9089ccc6aebb5f21427c546522b830e2f0fe5bb56c71",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -673,7 +681,7 @@
       "recipe_id": "529b69f6",
       "country": "us",
       "lang": "es",
-      "content_sha256": "0e8a172545c00c3618e15743928e30e05cecd8eb5d182662b696e83f4a1fe8b7",
+      "content_sha256": "79da245d567f0a6253b88f288934a5d847bcf4420574f5dcc7fb5e94086d9dfb",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -681,7 +689,7 @@
       "recipe_id": "529b69f6",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "5f12bffa638c1f496d09ebbedd97ba7c45bc11b3c5fc39800eaa77eec4893ded",
+      "content_sha256": "e2925b7ed204db6d69c81f3cd23a68231b82ffdc889a3e76fe30e4921db7bd27",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -689,7 +697,7 @@
       "recipe_id": "54442695",
       "country": "us",
       "lang": "es",
-      "content_sha256": "b39ab8f12bb926239d5873acce0d67d954c1684c4b77a54e8da958dda61eb1af",
+      "content_sha256": "42fe2a753900ae763431c3418b724822ec571cbad7cddb1f0253a484382f13c3",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -697,7 +705,7 @@
       "recipe_id": "54442695",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "33a58dcf0e54a530eb2b5a19c0a4d2ffae232159f5f531a06c6e84c69a271880",
+      "content_sha256": "22d524137861eee92ccdd734665ee3072728f4d672d41268de2e6b60bc88a8d8",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -705,7 +713,7 @@
       "recipe_id": "5a237456",
       "country": "us",
       "lang": "es",
-      "content_sha256": "c3285461e0ec1ab467be02b93491bba7fe5ba2ce03cd115938493391e65b04b3",
+      "content_sha256": "1a4965fd2a60c6c5794ca87f6272bf0b0ff97ac838d06056d10d21f87982957d",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -713,7 +721,7 @@
       "recipe_id": "5a237456",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "c9a781facebd6d0fbd0d1dfa54fcf3f3caa601f6f13e9e964901094d1aa06bfd",
+      "content_sha256": "f5dd97b4b286dd079e25a3a54152cf9a1b54f1b0cb1184002fafa83af396d9ca",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -737,7 +745,7 @@
       "recipe_id": "5d0526ce",
       "country": "us",
       "lang": "es",
-      "content_sha256": "69639220f57d46e0e5a5b22b8669417ba419811182727453112c1e3789bf3cb9",
+      "content_sha256": "474e16fa054b3a501d3db7c51e32772ed4efc2883332514ffd0c06d3794056cb",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -745,7 +753,7 @@
       "recipe_id": "5d0526ce",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "56b17759452aaab506b53a63eeabe0aafaf59bac0b86a2586f1dbf142d70c810",
+      "content_sha256": "3df9bdd2f9fc0a67fd2785da48d3d7d58ff3b7254ea0ec8dce3eb6aed31e16b1",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -753,7 +761,7 @@
       "recipe_id": "6036a540",
       "country": "us",
       "lang": "es",
-      "content_sha256": "c9ab9e3847768f5293c84f5abc5ceca6328c1350c3ab25f2ca737a3366b3959f",
+      "content_sha256": "70926c2b99527ce37fc420aaa25324867c6869c691eebbcaf43d6a593604d5af",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -761,7 +769,7 @@
       "recipe_id": "6036a540",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "44e12c529574723565dc374ee8d1f910ec434c9d44d91e7def3018705f7d2724",
+      "content_sha256": "3eb04899d630a073cbb07f63248de95bf7833b32596446c3f78db54ed1c8e183",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -769,7 +777,7 @@
       "recipe_id": "6103d1b1",
       "country": "us",
       "lang": "es",
-      "content_sha256": "3a6c3d1a4298bdf318c456f18f9bb86e23995d170f8e466da802091d71105e64",
+      "content_sha256": "9ae7462d83a2cbcc49d1cf10214d273d8ca7491eb4c00f63b76f972bd7ad0d6d",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -777,7 +785,7 @@
       "recipe_id": "6103d1b1",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "39e2bc87110ee66c315620186c94d4219d9cd54f51317f2fe3eb9df972d6f53c",
+      "content_sha256": "206024d6c5af038d7a7f52a9f508d0643b219ffa67773d382fbbd879dc5487a6",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -785,7 +793,7 @@
       "recipe_id": "6465756d",
       "country": "us",
       "lang": "es",
-      "content_sha256": "3c68b8c3f943c3c1cf0b42948aeb5b35e254906adb13cf3db71738ee95294994",
+      "content_sha256": "7d64f46b48523cf77e5b7acf15d2f1b44dbc5e9371a7ff9acec158af828327e7",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -793,7 +801,7 @@
       "recipe_id": "6465756d",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "a6bedd51f09f337719e0f99d997468a29c6308eede4ca13b992fdb87236bf6f6",
+      "content_sha256": "fd3b9d8f610cabe68027a9dd0edcccec5dfc480a0491d3e8633377383c23b051",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -817,7 +825,7 @@
       "recipe_id": "6bdbade5",
       "country": "us",
       "lang": "es",
-      "content_sha256": "91af5fa36a7417fdf45f64ad5d8f1c15e2632acaf82d9d6f17866028b140792e",
+      "content_sha256": "ba503f5c40fd1f03899ca378b51e6258a9487a4734dd3c566ae78c0c30f1a737",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -825,7 +833,7 @@
       "recipe_id": "6bdbade5",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "ff453c17550f230b22dff358175f41623afca6baa1fbba899367e739105c487e",
+      "content_sha256": "fafb651db009c58f7498a6da4eeb2b323b6705659a838fe1cf4d228a0ef90854",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -833,7 +841,7 @@
       "recipe_id": "6e2a61f5",
       "country": "us",
       "lang": "es",
-      "content_sha256": "d7d639f0ae4c700807852e8bb4dfb933f30e08b08e596ebaceeb0b957844c132",
+      "content_sha256": "7679aa638c97fe55d2681c358d47b34ab7d4c4459098d8079e637c5923dd7d0d",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -841,7 +849,7 @@
       "recipe_id": "6e2a61f5",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "e6a8294219873fff6abd7ebe55512641fe218870c357f0d46f2d2db9d7f43878",
+      "content_sha256": "9643539925ad20f7a765465236fb26a90afa6d984c52aad9806edd9b2bd7906f",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -865,7 +873,7 @@
       "recipe_id": "724d898b",
       "country": "us",
       "lang": "es",
-      "content_sha256": "6196f1efea96e4f6dc04e6b11c04598192c6da41fa5d78fcde73b4d5eab0b4fc",
+      "content_sha256": "2bbba9e395f27fbb3c695fb0f07a576f5e4b678ad929cd3244a465ae9fd4461c",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -873,7 +881,7 @@
       "recipe_id": "724d898b",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "17f7891a71c54c15b76f578d73c95e9b3eddfa3f865f4e2b652282bc5d96d170",
+      "content_sha256": "7e00fa9dcf79da5c9422b801f54ae7d4a5e5b67af9cfda7a48edc8f275ef3a72",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -897,7 +905,7 @@
       "recipe_id": "771df713",
       "country": "us",
       "lang": "es",
-      "content_sha256": "2f644ac3b551e2eb2038f07ac1280c2f038c53617d91d07b4cdd354205646498",
+      "content_sha256": "3bd8385023a2b2c1c77c7d650ac219dcfc9679436056a0cea6d117589d000155",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -905,7 +913,7 @@
       "recipe_id": "771df713",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "0ac38c8e9e8ad8b08d002752577d30f0daa0a1146ee31c788a514e001b24fbd1",
+      "content_sha256": "fa23d9e8790f7946b0ff4b8533dcd60f9d2ce9540df0f5be7a08aa63a497df16",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -913,7 +921,7 @@
       "recipe_id": "7865b479",
       "country": "us",
       "lang": "es",
-      "content_sha256": "ac7350ebf29fa1565181832d8b5fe40a8d2ea6db29b79698a5e90f2370b6c8a1",
+      "content_sha256": "01f6d76b93b99f049cdfc69da033a25ee76d8f8debb3eaeee0643c58f7fb6ae1",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -921,7 +929,7 @@
       "recipe_id": "7865b479",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "45d43c61b974cd5fb7f2a81edd4078c6d8a2c781d3ae145f4e6002ccdb8fd14a",
+      "content_sha256": "0b670d39dd1a53914331b4087788a8a0f088cf39f2c29d9544f7e31f03e52ccb",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -929,7 +937,7 @@
       "recipe_id": "7e5b9ea2",
       "country": "us",
       "lang": "es",
-      "content_sha256": "cac7c70dfa5023937c226b926bff3f0b2c66e30e2f8c2e2f33626cb327ed4722",
+      "content_sha256": "6e88ec10d0b67b14532d3f2b10741fa2ab52b30b740474517c830b958f90c358",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -937,7 +945,7 @@
       "recipe_id": "7e5b9ea2",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "ffea7e55f624021826937715f4b9989135419f641e1cff647338dcd501366a76",
+      "content_sha256": "5c36314162b2f8cf74e053e3528ef4176729605f87f8782687bb6c883bd200c6",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -961,7 +969,7 @@
       "recipe_id": "7f5db8f3",
       "country": "us",
       "lang": "es",
-      "content_sha256": "14060de6be81c4cd2749a22302ba8c6c8a71427f28ec63b7ed99b76ce7575bb3",
+      "content_sha256": "408c1a4a46d114e79e6cfc12b5eda7b9f320299e17036959f564b06dadfc9c3a",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -969,7 +977,7 @@
       "recipe_id": "7f5db8f3",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "6259541c46351530bec21103035499914187099cbbd6f080ea48bc81330d635f",
+      "content_sha256": "ea61f7e6c074a2137504838bdf23ca784cf63149990920891d520ce002d3884a",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -977,7 +985,7 @@
       "recipe_id": "8349b2c2",
       "country": "us",
       "lang": "es",
-      "content_sha256": "1ce7cc358e1c1402f41f6ef7ca6dd0f9b79a43e228f755390271009069dca74a",
+      "content_sha256": "a9cf6f6cf418468fd49dbc193d9b9f7beb8cc4d4addba40c5d60370b18c09db1",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -985,7 +993,7 @@
       "recipe_id": "8349b2c2",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "8f94776defd6cf48459ea45a80533e4db2fad017f5092355eb82d67a4039c6e3",
+      "content_sha256": "2e5dcc58ade3ca1dc2e5942e144452b887e299c0bd39f474596e266c834326de",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -993,7 +1001,7 @@
       "recipe_id": "8a2a4b80",
       "country": "us",
       "lang": "es",
-      "content_sha256": "476a645c3b8c3f8daa93db2376f7aa0f902423015b4c4b477037f7975f29514e",
+      "content_sha256": "d0f0b1d73134ac07b65f6232d95dec0356a1566c6c583272cf69f147e8e7bcbb",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1001,7 +1009,7 @@
       "recipe_id": "8a2a4b80",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "55204e28458dbc70470821f6310947ae5a371675e19c49a014ffe672600e3b7c",
+      "content_sha256": "acc12d30f12cad2ad18ee479334686d09c64dafff3d6dc6042198503b16f93f9",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1025,7 +1033,7 @@
       "recipe_id": "8d56cf37",
       "country": "us",
       "lang": "es",
-      "content_sha256": "30c114af0568b1b64945efecfac5246068500508f4b9f5df4b321bc298c295ae",
+      "content_sha256": "f285a2b46bba9a4fadc668862d2e2281a77d1048c0240b503a434159126f0aa1",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1033,7 +1041,7 @@
       "recipe_id": "8d56cf37",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "e5fee195563cf57dfd97c1e460c81bfa76908d20cbbbbc07aa4c2988cf89a45c",
+      "content_sha256": "253addd936dc61cd36625164dc21da15e354222aa2486f8d5bee73ec0fb740de",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1057,7 +1065,7 @@
       "recipe_id": "977d4124",
       "country": "us",
       "lang": "es",
-      "content_sha256": "1e9dc3af17645ad5a07796b276190b0dbef9abbc4c4c44dd98ff922d1da4a448",
+      "content_sha256": "6c965b8172112e78a774bcab02a03bc890ba77db938c4723d14b65b54c03a090",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1065,7 +1073,7 @@
       "recipe_id": "977d4124",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "289703f5f68f66d2b4a177988db6132824f6075544e54b6f459da0c4d13c9917",
+      "content_sha256": "ccdf3615783ccb32afc90d7df3937aacc80ac3946ccd6e90e95b8ed1c6e67f7d",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1073,7 +1081,7 @@
       "recipe_id": "97ebf246",
       "country": "us",
       "lang": "es",
-      "content_sha256": "807a04c9034a15c018ef797b61831da3cedb33bcd94074dcaf982ba749e26077",
+      "content_sha256": "a8a7f0f5a53496f8b05bd3c9bee862df98761327f81b975b94b22bffa0c3c6cc",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1081,7 +1089,7 @@
       "recipe_id": "97ebf246",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "2f90a33491abfeca807505fa5241060637f162cf320638b485b13c65b304aff4",
+      "content_sha256": "5dfe512b1e4349d33d304d175e8f48de4cbdd58731d092d1fca30aeb2b774d74",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1105,7 +1113,7 @@
       "recipe_id": "ae4aeadc",
       "country": "us",
       "lang": "es",
-      "content_sha256": "a5665203adc616b8c870a9023f4e17362b532e3adaa543406f2ab41650f21fe8",
+      "content_sha256": "aa094931f9de1d100048e5f5405d1d1e4b4c68cd2ba4b1bc9d61c8e1fb4df15e",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1113,7 +1121,7 @@
       "recipe_id": "ae4aeadc",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "687d5e0d567dcf40a98e90283354ad523866efcbd5ee778df45fc69c1bede435",
+      "content_sha256": "e0a86ed14dfa7a19501b059fef17d5a47ee982a4d1da2d5c086ab22122717fa2",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1121,7 +1129,7 @@
       "recipe_id": "af0b4062",
       "country": "us",
       "lang": "es",
-      "content_sha256": "ca863e778059cd4ae11f4ffbf5d934c8bd57e38567016891447d8b1b7df85574",
+      "content_sha256": "1b06859e94bff70499edd1fac0220d7f6e1071fd57a6462a407f9b7b763bf87b",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1129,7 +1137,7 @@
       "recipe_id": "af0b4062",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "8ade7e5af0e96bcf05531ac84be75b045611883ba2d033889e72645e92748335",
+      "content_sha256": "0c9dc140a192936a8d81c43485e10c3788be4cefeff8b2ffcc8bb679ea09dd8a",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1137,7 +1145,7 @@
       "recipe_id": "af669563",
       "country": "us",
       "lang": "es",
-      "content_sha256": "0dc777de6eeb5b40ead9df41f98cdf6f0f00791b27b58dd83c6860b7516ce0a6",
+      "content_sha256": "b548a94e577abaf5544d89676c1b2aa500fdd6e9554c97adf15c86bf1078cc56",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1145,7 +1153,7 @@
       "recipe_id": "af669563",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "76a7e9b398ee246f2bc768cd1cd5bde4dc73c3928bac8728966b67279a50de2b",
+      "content_sha256": "0c0021bb28830e321a2ee65926e780b5d10374c293602799c41aca2780591972",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1153,7 +1161,7 @@
       "recipe_id": "b34cad72",
       "country": "us",
       "lang": "es",
-      "content_sha256": "8742b263ffd6ec34e710ca42950ad9cb779b4076adf6f48d271c3d40b1ed6e68",
+      "content_sha256": "3ce9e8b4e44a664e011eb01711239772df0206b7089de0c863e4ee16d149f89f",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1161,7 +1169,7 @@
       "recipe_id": "b34cad72",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "9a010d22a2731c4d46f894bca279b9bded819e563c765df154c1597858e433da",
+      "content_sha256": "4b1d029d27e553262c5007ae1375c2129ec388a16cc54a3680ecc1fbacdeb410",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1169,7 +1177,7 @@
       "recipe_id": "b56b18d8",
       "country": "us",
       "lang": "es",
-      "content_sha256": "4a284ecc0115a9c71779521b9ae85aeadeb9bbdc8a7685b67878e295863fcd7e",
+      "content_sha256": "6bdc3751986df9dd0837d09f176c178b4031304f2c75156f81389c5ca4ab7d40",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1177,7 +1185,7 @@
       "recipe_id": "b56b18d8",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "073593dc6ccb9edcaff5b10d5bfd4c19985fb9aab2baa5c5a2a46be05304368a",
+      "content_sha256": "d1a984d3c8efed42af5b1b8e949d4af432a30abab26428e108006514a118996b",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1185,7 +1193,7 @@
       "recipe_id": "b589d46a",
       "country": "us",
       "lang": "es",
-      "content_sha256": "3dffdc3f76c5f32cfdda6a4579b1cc50a05209e4375149c16765b81c11c75fa5",
+      "content_sha256": "f2333ddbefc345663a9fa581ddcce8f05c26a05a5509642658bbabc2acee1d25",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1193,7 +1201,7 @@
       "recipe_id": "b589d46a",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "c23deaf920405280b9645c6589fe85fa9c4b7ad9ca1dc5f8db62fdffd034b4db",
+      "content_sha256": "0d736f840ffcae05ac78e49e0d6e38da73105dcd35fe4603547d89264c3cbbc2",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1201,7 +1209,7 @@
       "recipe_id": "b8de5c3f",
       "country": "us",
       "lang": "es",
-      "content_sha256": "7f60f45bd64c91084f17c4a38924070c3ba146b46fbbf86fe6be6aeb30c15a9a",
+      "content_sha256": "3bf75615afe366f476c93a17ebdc50d12347199aa1c3c0c33f0b3e4a772f9adf",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1209,7 +1217,7 @@
       "recipe_id": "b8de5c3f",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "aa10aa7ac7e6e8098f537e32e3ffbf268205f80f836c261a6d7b925106efdbec",
+      "content_sha256": "118f67a9ac3ff23631d04c739ddc33cf54113bffd1ed8576f5925677fbfe876e",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1217,7 +1225,7 @@
       "recipe_id": "b9e37a49",
       "country": "us",
       "lang": "es",
-      "content_sha256": "5897e9d4386a2d1c8d6ef216b08e03ee1dc643c9784503c90d0cb626c97807c4",
+      "content_sha256": "cd3166533dd39ea0ead3663daea88bfa8659dac290cf00d892ed4055e704db94",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1225,7 +1233,7 @@
       "recipe_id": "b9e37a49",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "f3e35752ac8f3dc520163120abb91da9b806f9885e624d6e6d011b41fb2a6484",
+      "content_sha256": "ce406c7835f44e148947059863592999da332242e339326940ffd7df7f4f09df",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1233,7 +1241,7 @@
       "recipe_id": "bc0c21a3",
       "country": "us",
       "lang": "es",
-      "content_sha256": "af2d2565fb834f40e3eb590faa898da03752330381126905cee52285a0b390fb",
+      "content_sha256": "721e6a81ba1399749a773d2767b903ed025d8af9e69137690f23e21cf61c025d",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1241,7 +1249,7 @@
       "recipe_id": "bc0c21a3",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "c4d31847f821b510721b9ac6a7b087505cd9c0713fb60e51d42bc8fd3fe020b6",
+      "content_sha256": "7abbbce4af4e740e1e95b11b5d9610790b2fc44cc63d7743d8e89a38ab1f021f",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1249,7 +1257,7 @@
       "recipe_id": "be94af13",
       "country": "us",
       "lang": "es",
-      "content_sha256": "74635f64ca4c676befc1b423ff12c683626ee22eed27feba7d4cb80d8242e996",
+      "content_sha256": "10f03c8914ca1d7a0c5bd6c1f33d7d5c47e206bb8b358e9c3566186951936e80",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1257,7 +1265,7 @@
       "recipe_id": "be94af13",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "12933e6377d3c9fa3378c5dfcc39f6381ce6c7ea6ff5975c92bb7deb1553bb42",
+      "content_sha256": "983c1f88686812b910ccd72f3bf7f5e1b8d30e5e02141ac0d33fda60919a65d0",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1265,7 +1273,7 @@
       "recipe_id": "bfcb4dad",
       "country": "us",
       "lang": "es",
-      "content_sha256": "374092d1dc72376fd89c4fca768fef5b7a2bd45338f8d6cf5a545c6fa0534301",
+      "content_sha256": "8dabf9cc91e5dd8b2c220a86b52e9c4c79eb6e11287ab884a23a76a7c5194077",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1273,7 +1281,7 @@
       "recipe_id": "bfcb4dad",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "3a1c0f6240690b5ad4d1fb4b6e64532bde50d5920af94dc8937c021d706966f6",
+      "content_sha256": "c492ae1c1a53f245cd94e859a0ab4e44e893a4716795d82230a967225e1330fc",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1281,7 +1289,7 @@
       "recipe_id": "c05f42e5",
       "country": "us",
       "lang": "es",
-      "content_sha256": "c22f8c551e0117ca1348b7b092fc136ed10b2ea4005fd49432eb3e83ef41272a",
+      "content_sha256": "2c03ae55e3bd7b93dfc8ea550e45f95f911ed3519b035c5cfc5df9810f88164f",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1289,7 +1297,7 @@
       "recipe_id": "c05f42e5",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "f2cec9a5b09d0f4a1948997337c17bd121397fefe1bca2e3c61987d6821b5bf1",
+      "content_sha256": "95e1a248e1c996108fcba8851ebf8978b3726351df7cbef44f873ee0f032970b",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1313,7 +1321,7 @@
       "recipe_id": "c5d80a41",
       "country": "us",
       "lang": "es",
-      "content_sha256": "1d3649849a74be51576173eda4a68542f0e458f85ae9fa3cfd2d98c01dd2ce9f",
+      "content_sha256": "864eeb6da2f0225f8b8c2aa2e2ce739b25e262383bd9661920b34f62dffe73cb",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1321,7 +1329,7 @@
       "recipe_id": "c5d80a41",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "5209cfa8d36ac8f8c43d12e4701f70a13d876255a308fd6ea00c43e233963d1b",
+      "content_sha256": "71c9d0afb06c8d15c5d5db9da6f5975193ba97ec386d1073f9aef0a97a94a907",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1329,7 +1337,7 @@
       "recipe_id": "c70607f7",
       "country": "us",
       "lang": "es",
-      "content_sha256": "061dc28ba49c10ea92d4597930adc7d06e4612e18b6a104b4536f79df117ef18",
+      "content_sha256": "04d404af2e8879fc09521a7bcb75d06bb56e75116deb517af4a7b7e8b4d8fdfe",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1337,7 +1345,7 @@
       "recipe_id": "c70607f7",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "a5ea262f78b5fcbbb1e8b1e6bd23ecb924c44f2bd5b0cb505c6eda5081545312",
+      "content_sha256": "f3efc2688fead49ae9242c7324dff21600ea4f57b31972b8bf10de3a20034852",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1345,7 +1353,7 @@
       "recipe_id": "c8460f28",
       "country": "us",
       "lang": "es",
-      "content_sha256": "ede26452f1088c4f491fab377bcda1b6fa82b68f35b308f1d75593d7a88be82c",
+      "content_sha256": "972ee3b1272eef5e6370ce6e949643039fdb5595fefd6fbf88788655b777b51e",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1353,7 +1361,7 @@
       "recipe_id": "c8460f28",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "1749b165bdcd6b41a97d283e8e89df371981afea0f6518468f11bac2cd70c43b",
+      "content_sha256": "9f6e5d42aff0e4a061836fd568bfe8d0b3719e96006024ea269775414f5938cd",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1441,7 +1449,7 @@
       "recipe_id": "d16d3dcb",
       "country": "us",
       "lang": "es",
-      "content_sha256": "87eda6bb64d09ad93edf7330d4593d6c32366edda14511a26661b634e4ab6edf",
+      "content_sha256": "3981dded63c51b9b0e8c8585144c3e416de22374c81692a11b6a482dfa0f8c6a",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1449,7 +1457,7 @@
       "recipe_id": "d16d3dcb",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "cb77ad5269cd04240a7c674cb4b8139fe56db3581ceb1668c82e0a6ceb0bc4e8",
+      "content_sha256": "15e2b1959d5f9d5ee6a5269e7e7a9cd4780b35fafb1a14938bad82e1d74dcb81",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1457,7 +1465,7 @@
       "recipe_id": "d42e85ed",
       "country": "us",
       "lang": "es",
-      "content_sha256": "c8cf11afc92db0abf0ff17979fa13a915bcedef1eae374a2446f4b9be9d21e41",
+      "content_sha256": "e4fd2810ca582dce2aec3410d0626016402ff8816da86114674c54d9407c6ce4",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1465,7 +1473,7 @@
       "recipe_id": "d42e85ed",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "44d03ff20815380fa4f8919fc215ca456d3d5e6c3898b1470728bea7c97350a7",
+      "content_sha256": "7b709a778f01f7461ecb564d5fc096e34ee62baba26cdc697c2fece3c916f9db",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1473,7 +1481,7 @@
       "recipe_id": "d6610116",
       "country": "us",
       "lang": "es",
-      "content_sha256": "e5253afcb58738b69b082fc5de2437181066525d7d5fca9daa3b63b9301124aa",
+      "content_sha256": "de61530ccc5cda2f5a28970179d94ef4774b227bbbcc0c5706697d0115ca4ab5",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1481,7 +1489,7 @@
       "recipe_id": "d6610116",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "1de73a0d3a81257ed8dd2324b097dd2a383e33416d98b46c9de8c899092caee1",
+      "content_sha256": "3a9269ae6b7cf1321ffaddd3b549c88ebcecc5192a26f578ac7da84bab332158",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1537,7 +1545,7 @@
       "recipe_id": "de98f0d5",
       "country": "us",
       "lang": "es",
-      "content_sha256": "aa2cd25f468495c79e229333d3ebca6abe1b08174d87c419bd1b6eb12eabebc9",
+      "content_sha256": "0cd7eb0a2870b6726b713b2d87715b7e1c6dfc4bdf461e6cff559e3b742109aa",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1545,7 +1553,7 @@
       "recipe_id": "de98f0d5",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "33ca7ad26e984613c07b940b842e76ab01792dea9d16858de3c342b6f8b2547a",
+      "content_sha256": "a5eecf1359fa918b71fb5c34ce8b94ab98ea906974cd184fde93e2cb8a73abba",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1553,7 +1561,7 @@
       "recipe_id": "e18c2c98",
       "country": "us",
       "lang": "es",
-      "content_sha256": "68ae9aed11342b99f72a614c07f5a4e782f8149ecba23924d4f3407c9746ac8c",
+      "content_sha256": "03394cf36f2a2334d57701058292c53cfcab692874e365b66954a3b9fee02886",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1561,7 +1569,7 @@
       "recipe_id": "e18c2c98",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "f80775a54336e71d5c45ea8da690ea47a23a007b17e6d0e114926bba36548d61",
+      "content_sha256": "8600ce4dfeb7528b59eed4f90bdb89b35d262f0c3d362415c15d6b5102770604",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1569,7 +1577,7 @@
       "recipe_id": "e3fcf9fb",
       "country": "us",
       "lang": "es",
-      "content_sha256": "aa0df3606bf00daa1ced3df5323f0042659cb0e8b825b04a152cfd3ea0cbd73c",
+      "content_sha256": "370304b15220e19ab00f7f71ca47b22db6c731027cc135a3084ea9c818020353",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1577,7 +1585,7 @@
       "recipe_id": "e3fcf9fb",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "9be8c7c5253bf82aa90e69b88c922890459000ab266c67bd2eb5489c0d9508a7",
+      "content_sha256": "ff5ba1cbbc9d5a470d69f977e743a800e91b0d7d3063c10448778d75039d1471",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1585,7 +1593,7 @@
       "recipe_id": "e5f27e28",
       "country": "us",
       "lang": "es",
-      "content_sha256": "837076c7aaedd1c28e7e31e6e122b8a7ed306cabe981afecea1de091785c9f4d",
+      "content_sha256": "02dbeef43482001b7c638650ca1d48b851451cc0e7c7770a8a47127e9050284e",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1593,7 +1601,7 @@
       "recipe_id": "e5f27e28",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "3828ea0f8e703624eaa8f77cf9811952cdd50994deeffb39f5e2875e6a7f776d",
+      "content_sha256": "7efab53f51556cab9841002177f174fcadf0ad7f071a7a14e5dc1597e9bcfe09",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1601,7 +1609,7 @@
       "recipe_id": "e6a40058",
       "country": "us",
       "lang": "es",
-      "content_sha256": "23460492592c26eb4bdf72848e8bbb99ccb2017e84a2738717ca6bfb77c3e9b4",
+      "content_sha256": "526ace0c889deb18e0a29ef13092e5f7d2f270fce2fd0c675d47b0cbb4fa7351",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1609,7 +1617,7 @@
       "recipe_id": "e6a40058",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "79b2c3be69e9745f328cb0205fc3cd1cbbccb6022b262a04303ca77284fa72ef",
+      "content_sha256": "e1190c1d03e2e3585d78d46697856aaceeddd960d25089c80a3a1072d9cacbe1",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1617,7 +1625,7 @@
       "recipe_id": "e9bc7550",
       "country": "us",
       "lang": "es",
-      "content_sha256": "55fad59e93ff186b374cc1aac791967a8a0663c0984b56862fa50541b54409c9",
+      "content_sha256": "627a8b47b7b26dd7c5d83e3915eff9fe57a48cdc0e8e9f94e3ff4e816ec8d482",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1625,7 +1633,7 @@
       "recipe_id": "e9bc7550",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "fc5d8f8b1ea343e730544eb5b1a323449498d2d2cd1f8ad8301c9b5d8c8da94d",
+      "content_sha256": "a1604cdde157fb30a2e38237c2d43875fc7182183dfa34c65e501c54c69c6ba7",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1633,7 +1641,7 @@
       "recipe_id": "ea9e175a",
       "country": "us",
       "lang": "es",
-      "content_sha256": "2f9008bb93712d879fcbccea35559811db563af4dc323227c01d138931114c84",
+      "content_sha256": "899343bf9c7d83c43676b82df451185cc2ad15582e98e31f8783be2ea55da032",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1641,7 +1649,7 @@
       "recipe_id": "ea9e175a",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "36a611c54a600a20cb6abfae2a43c23699f7adad95a9ffe88533ecc93f03ceb2",
+      "content_sha256": "9472433ff7a59d19228f57c9e99b43c3901b78f6f9b6138837cb218b4504f6b0",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1649,7 +1657,7 @@
       "recipe_id": "f0f1e78a",
       "country": "us",
       "lang": "es",
-      "content_sha256": "3540ca1dab7428adcceda61dbed49c3077b723742f75a40b6c6bfff3d189c176",
+      "content_sha256": "95dae7a334a71abc1f1c0f47ce4b722df28b5ae263573054d9aa22de9a386acd",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1657,7 +1665,7 @@
       "recipe_id": "f0f1e78a",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "b7c081a18285374efea79b19421e7b09ca3f580ef2b625074f27e80eaa18cbb5",
+      "content_sha256": "695761c0d5fbde98c5725bcfa84dd7e0079e9c8d8f7a1c7956d64044d7c36b3d",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1665,7 +1673,7 @@
       "recipe_id": "f3598b9b",
       "country": "us",
       "lang": "es",
-      "content_sha256": "7d39a3476d4af23fda9c1516937c42ad56d45dc71b0382e95d3416d03ef6dd11",
+      "content_sha256": "20b4c7ecf7acbf506bacbbb142d0e9543bee8f165cdc67e4663ed584e3b25c94",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1673,7 +1681,7 @@
       "recipe_id": "f3598b9b",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "6dfebfc0964a3fa1de35e0646ccf088e8c75c8d983b6b9ff545967e9fb1b2541",
+      "content_sha256": "b7c44773c9412c07cd65d6a389ba1aaa404c86f6e0c4dd96294c448d35cef55b",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1681,7 +1689,7 @@
       "recipe_id": "f471c08f",
       "country": "us",
       "lang": "es",
-      "content_sha256": "159614cbcd764f70b0c708608698d328b0a073bc7f85ec6c5f70d89a7e58b99b",
+      "content_sha256": "8e0fcfdf0734544e0e6bfb6a0ad0140b0fc32fdea899cc54ac413468622173de",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1689,7 +1697,7 @@
       "recipe_id": "f471c08f",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "e6fe53cacdf3a2147110efd5a32306613dff54b1104bbeb89dc1e42756fa6958",
+      "content_sha256": "89efbaec5038c713d6e61350aea5fd80dbfd187ddedf4e17539067da27965ffc",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1697,7 +1705,7 @@
       "recipe_id": "f61fb5cf",
       "country": "us",
       "lang": "es",
-      "content_sha256": "1738615785de510ca52263bd628113ce2bfc12dab40104caeac86cd12d0bfd8e",
+      "content_sha256": "753d3c3cef14b71d27ac44587892788d723493aa2bb150099bc328e088b19e9c",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1705,7 +1713,7 @@
       "recipe_id": "f61fb5cf",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "d3aec7cd6c8aa11f1862d9121c832a4b8c1a2e8744683a9f95b0e9612a351817",
+      "content_sha256": "a3bf7fd2f2632880618e83b30125fd20c8a2c60b4390b32dcc2ba0f89120b080",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1713,7 +1721,7 @@
       "recipe_id": "f7083f4a",
       "country": "us",
       "lang": "es",
-      "content_sha256": "90db52cdda8bbdcc25ee9b9a637058b53af01bb635726cc9b37b54dc2b2c7ae7",
+      "content_sha256": "f9be020d4b87a28bc7af19fa00013bd67561580ccbb1153e3f0cf56d616a02b3",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1721,7 +1729,7 @@
       "recipe_id": "f7083f4a",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "4d5f6d76bd252fbc93bf048233ce67725f7b8606f94f849a0d788cded626a57e",
+      "content_sha256": "dd12d501537d2e07ebd10326fd340a6d9de5ad1fcbe85a88a7a331bc119f17c4",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1729,7 +1737,7 @@
       "recipe_id": "fa436971",
       "country": "us",
       "lang": "es",
-      "content_sha256": "a547a2a663c6ea1edcda03d8fecb47ea5395e1621f3a8483bce0108fd02921b3",
+      "content_sha256": "ae14fa043a5d62e890227e68e198d869c00b2ff7acbc7de95d721b59d5d318f4",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1737,7 +1745,7 @@
       "recipe_id": "fa436971",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "c26c11e09eb77647eac9969f561ec6e1d83a9c2eec93c3c5595dd2f554621dc7",
+      "content_sha256": "e1965bb7884f198c2576f6c38b1a41707bc5b695f7dbfd2a68d03eaf5bf32962",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1745,7 +1753,7 @@
       "recipe_id": "fe75d0d5",
       "country": "us",
       "lang": "es",
-      "content_sha256": "14bebdaa4c7e7d010e96a003cc7f83768dae294b2083869c01ec8cfa583ac161",
+      "content_sha256": "504bcbfdaebd61522309d593b2699dfc8374cbac0f61d97bd8da700f472f310e",
       "reviewer_kind": "agent",
       "result": "pass"
     },
@@ -1753,9 +1761,10 @@
       "recipe_id": "fe75d0d5",
       "country": "us",
       "lang": "fr",
-      "content_sha256": "7ca3a550d2bc7b8702cbd1568dd9a82a3dc498ffd320f8a08533939a50ba6ac7",
+      "content_sha256": "ba1ac713a0c424c1fca48cf7c8486b5e3f10c9091547c79a125a9f49e42942e5",
       "reviewer_kind": "agent",
       "result": "pass"
     }
-  ]
+  ],
+  "rereviewed_on": "2026-12-05"
 }
