@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { COUNTRIES, LOCALES } from '@2yolks/contracts';
+import { COUNTRIES, LOCALES, contributorSlug } from '@2yolks/contracts';
 import app from './index';
 import { shapeCompact } from './mcp-toon';
 
@@ -1396,5 +1396,118 @@ describe('AXI TOON truncation exemptions', () => {
     expect(String(shaped.image_link)).toHaveLength(300 + 'https://img.example.com/'.length);
     expect(String(shaped.slug)).toHaveLength(302);
     expect(String(shaped.description)).toContain('truncated, 300 chars total');
+  });
+});
+
+describe('recipes.set_credit (guarded credit rename)', () => {
+  beforeEach(() => {
+    DB = migratedD1();
+    R2 = makeR2();
+  });
+
+  const CREDIT = {
+    source: { name: 'Sam Telesco (shared via Facebook) - 2yolks house version', url: 'https://example.com/sam', license: 'CC0-1.0' },
+    originCountry: 'us',
+    locales: [
+      {
+        country: 'us',
+        lang: 'en',
+        title: 'Credit Pasta',
+        intro: 'Sam Telesco shared this one with us. Sam Telesco is a good cook.',
+        ingredients: ['2 cups flour', '2 eggs'],
+        steps: ['Mix.', 'Cook.'],
+      },
+    ],
+  };
+
+  async function liveRecipe(title: string): Promise<{ id: string; sourceId: string }> {
+    const body = { ...CREDIT, source: { ...CREDIT.source, url: `https://example.com/${title}` }, locales: [{ ...CREDIT.locales[0], title }] };
+    const created = await toolCall(EDITOR_KEY, 'recipes.create_draft', { ...body, confirmed: true });
+    const id = created.data?.['id'] as string;
+    const row = await DB.prepare('SELECT source_id FROM recipes WHERE id = ?').bind(id).first<{ source_id: string }>();
+    const sourceId = row!.source_id;
+    await toolCall(ADMIN_KEY, 'sources.clear_rights', { id: sourceId, confirmed: true, notes: 'test' });
+    const pub = await toolCall(ADMIN_KEY, 'recipes.publish', { id, confirmed: true });
+    expect(pub.isError).toBe(false);
+    return { id, sourceId };
+  }
+
+  async function state(id: string) {
+    const r = await DB.prepare('SELECT author_name, source_id FROM recipes WHERE id = ?').bind(id).first<{ author_name: string | null; source_id: string }>();
+    const l = await DB.prepare('SELECT intro, status FROM recipe_locales WHERE recipe_id = ?').bind(id).all<{ intro: string; status: string }>();
+    const s = await DB.prepare('SELECT name FROM sources WHERE id = ?').bind(r!.source_id).first<{ name: string }>();
+    return { author: r!.author_name, intro: l.results[0]!.intro, status: l.results[0]!.status, source: s!.name };
+  }
+
+  it('requires admin', async () => {
+    const { id } = await liveRecipe('Role Pasta');
+    const denied = await toolCall(EDITOR_KEY, 'recipes.set_credit', { ids: [id], authorName: 'Sam T', confirmed: true });
+    expect(denied.isError).toBe(true);
+  });
+
+  it('dry run changes nothing and returns the snapshot', async () => {
+    const { id } = await liveRecipe('Dry Pasta');
+    const before = await state(id);
+    const dry = await toolCall(ADMIN_KEY, 'recipes.set_credit', { ids: [id], authorName: 'Sam T', replace: { from: 'Sam Telesco', to: 'Sam T' } });
+    expect(dry.data?.['dry_run']).toBe(true);
+    expect(dry.data?.['would_change']).toEqual({ recipes: 1, locales: 1, sources: 1 });
+    expect(await state(id)).toEqual(before);
+  });
+
+  it('applies author name, intro and source replace on a published recipe, audits, and restores', async () => {
+    const { id } = await liveRecipe('Apply Pasta');
+    const before = await state(id);
+    const applied = await toolCall(ADMIN_KEY, 'recipes.set_credit', { ids: [id], authorName: 'Sam T', replace: { from: 'Sam Telesco', to: 'Sam T' }, confirmed: true });
+    expect(applied.isError).toBe(false);
+    expect(applied.data?.['changed']).toEqual({ recipes: 1, locales: 1, sources: 1 });
+    const after = await state(id);
+    expect(after.author).toBe('Sam T');
+    expect(after.intro).toBe('Sam T shared this one with us. Sam T is a good cook.');
+    expect(after.source).toBe('Sam T (shared via Facebook) - 2yolks house version');
+    expect(after.status).toBe('published');
+    const audit = await DB.prepare("SELECT actor, role, details_json FROM mcp_audit WHERE tool = 'recipes.set_credit'").first<{ actor: string; role: string; details_json: string }>();
+    expect(audit?.role).toBe('admin');
+    expect(JSON.parse(audit!.details_json).snapshot.locales[0].intro).toBe(before.intro);
+
+    // rerun is a no-op (nothing left to replace)
+    const again = await toolCall(ADMIN_KEY, 'recipes.set_credit', { ids: [id], authorName: 'Sam T', replace: { from: 'Sam Telesco', to: 'Sam T' }, confirmed: true });
+    expect(again.data?.['changed']).toEqual({ recipes: 0, locales: 0, sources: 0 });
+
+    const restored = await toolCall(ADMIN_KEY, 'recipes.set_credit', { ids: [id], op: 'restore', snapshot: applied.data?.['snapshot'], confirmed: true });
+    expect(restored.isError).toBe(false);
+    expect(await state(id)).toEqual(before);
+  });
+
+  it('only touches the listed ids and refuses a source shared outside the list', async () => {
+    const a = await liveRecipe('Scope A');
+    const b = await liveRecipe('Scope B');
+    await toolCall(ADMIN_KEY, 'recipes.set_credit', { ids: [a.id], authorName: 'Sam T', replace: { from: 'Sam Telesco', to: 'Sam T' }, confirmed: true });
+    expect((await state(b.id)).author).toBeNull();
+    expect((await state(b.id)).intro).toContain('Sam Telesco');
+    // make B share A's source: renaming A's source must now be refused
+    await DB.prepare('UPDATE sources SET name = ? WHERE id = ?').bind('Sam Telesco shared', a.sourceId).run();
+    await DB.prepare('UPDATE recipes SET source_id = ? WHERE id = ?').bind(a.sourceId, b.id).run();
+    const shared = await toolCall(ADMIN_KEY, 'recipes.set_credit', { ids: [a.id], replace: { from: 'Sam Telesco', to: 'Sam T' }, confirmed: true });
+    expect(shared.isError).toBe(true);
+    expect((shared.data as { error: string }).error).toContain('shared');
+  });
+
+  it('rejects unknown ids, user-owned recipes and bad arguments', async () => {
+    const { id } = await liveRecipe('Guard Pasta');
+    const unknown = await toolCall(ADMIN_KEY, 'recipes.set_credit', { ids: [id, 'nope'], authorName: 'Sam T', confirmed: true });
+    expect(unknown.isError).toBe(true);
+    expect(unknown.data?.['missing']).toEqual(['nope']);
+    await DB.prepare("INSERT INTO users (id,email,display_name,created_at) VALUES ('u9','own@example.com','Own','2024-01-01T00:00:00Z')").run();
+    await DB.prepare("UPDATE recipes SET owner_user_id = 'u9' WHERE id = ?").bind(id).run();
+    const owned = await toolCall(ADMIN_KEY, 'recipes.set_credit', { ids: [id], authorName: 'Sam T', confirmed: true });
+    expect(owned.isError).toBe(true);
+    const none = await toolCall(ADMIN_KEY, 'recipes.set_credit', { ids: [id], confirmed: true });
+    expect(none.isError).toBe(true);
+    const tiny = await toolCall(ADMIN_KEY, 'recipes.set_credit', { ids: [id], replace: { from: 'a', to: 'b' }, confirmed: true });
+    expect(tiny.isError).toBe(true);
+  });
+
+  it('derives the /cooks slug sam-t from the new name', () => {
+    expect(contributorSlug('Sam T')).toBe('sam-t');
   });
 });

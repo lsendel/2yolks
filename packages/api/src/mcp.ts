@@ -409,6 +409,24 @@ const TOOLS: ToolDef[] = [
     },
   },
   {
+    name: 'recipes.set_credit',
+    description:
+      "Admin-only, curated recipes only: set the public credit name (recipes.author_name; the /cooks slug is derived from it) and/or run a guarded literal text replace (intro of every locale incl. published, and the name of the recipe's source) for an explicit id list (max 100). Args: ids[], authorName?, replace? {from,to}, op? ('apply' default | 'restore'), snapshot (restore only). Refuses user-owned recipes, unknown ids, and sources shared with recipes outside the id list. Dry-runs unless confirmed: true; both the dry run and the live call return a `snapshot` of the exact previous values, and the audit row stores it, so op:'restore' with that snapshot rolls the change back. Nothing is deleted, no locale changes status, and translation review stamps are untouched (a credit-name edit does not change translated content).",
+    role: 'admin',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        ids: { type: 'array', items: { type: 'string' } },
+        authorName: { type: 'string' },
+        replace: { type: 'object', properties: { from: { type: 'string' }, to: { type: 'string' } } },
+        op: { type: 'string', enum: ['apply', 'restore'] },
+        snapshot: { type: 'object' },
+        confirmed: { type: 'boolean' },
+      },
+      required: ['ids'],
+    },
+  },
+  {
     name: 'sources.clear_rights',
     description:
       'Mark a source rights-reviewed (sets cleared_at), which allows dependent recipes to publish. Requires confirmed: true and a notes reason.',
@@ -1726,6 +1744,168 @@ async function callSourcesUpdate(ctx: CallCtx, args: Record<string, unknown>): P
   return { status: 200, data: { id, updated } };
 }
 
+const SET_CREDIT_MAX_IDS = 100;
+
+type CreditSnapshot = {
+  recipes: { id: string; authorName: string | null }[];
+  locales: { recipeId: string; country: string; lang: string; slug: string; intro: string | null }[];
+  sources: { id: string; name: string }[];
+};
+
+function chunkIds(ids: string[], size = 50): string[][] {
+  const out: string[][] = [];
+  for (let i = 0; i < ids.length; i += size) out.push(ids.slice(i, i + size));
+  return out;
+}
+
+async function callSetCredit(ctx: CallCtx, args: Record<string, unknown>): Promise<CallResult> {
+  const op = args['op'] === undefined ? 'apply' : args['op'];
+  if (op !== 'apply' && op !== 'restore') return { status: 400, data: { error: "op must be 'apply' or 'restore'" } };
+  const rawIds = args['ids'];
+  if (!Array.isArray(rawIds) || rawIds.length === 0 || rawIds.length > SET_CREDIT_MAX_IDS) {
+    return { status: 400, data: { error: `ids must be an array of 1-${SET_CREDIT_MAX_IDS} recipe ids` } };
+  }
+  const ids: string[] = [];
+  for (const v of rawIds) {
+    const id = str(v, 64);
+    if (!id) return { status: 400, data: { error: 'every id must be a non-empty string' } };
+    if (!ids.includes(id)) ids.push(id);
+  }
+  const idSet = new Set(ids);
+
+  // Load the target recipes: curated only (no owner), all must exist.
+  const recipeRows: { id: string; source_id: string; author_name: string | null; owner_user_id: string | null }[] = [];
+  for (const part of chunkIds(ids)) {
+    const q = part.map(() => '?').join(',');
+    const res = await ctx.db
+      .prepare(`SELECT id, source_id, author_name, owner_user_id FROM recipes WHERE id IN (${q})`)
+      .bind(...part)
+      .all<{ id: string; source_id: string; author_name: string | null; owner_user_id: string | null }>();
+    recipeRows.push(...(res.results ?? []));
+  }
+  const found = new Set(recipeRows.map((r) => r.id));
+  const missing = ids.filter((id) => !found.has(id));
+  if (missing.length) return { status: 404, data: { error: 'recipes not found', missing } };
+  const owned = recipeRows.filter((r) => r.owner_user_id !== null).map((r) => r.id);
+  if (owned.length) return { status: 403, data: { error: 'user-owned recipes cannot be edited with set_credit', ids: owned } };
+
+  if (op === 'restore') {
+    const snap = args['snapshot'] as Partial<CreditSnapshot> | undefined;
+    if (!snap || !Array.isArray(snap.recipes) || !Array.isArray(snap.locales) || !Array.isArray(snap.sources)) {
+      return { status: 400, data: { error: 'snapshot with recipes, locales and sources arrays required for restore' } };
+    }
+    const stmts: D1PreparedStatement[] = [];
+    for (const r of snap.recipes) {
+      if (!r || typeof r.id !== 'string' || !idSet.has(r.id)) return { status: 400, data: { error: 'snapshot recipe not in ids', id: (r as { id?: unknown })?.id } };
+      if (r.authorName !== null && typeof r.authorName !== 'string') return { status: 400, data: { error: 'snapshot authorName invalid' } };
+      stmts.push(ctx.db.prepare('UPDATE recipes SET author_name = ? WHERE id = ?').bind(r.authorName, r.id));
+    }
+    const sourceOk = new Set(recipeRows.map((r) => r.source_id));
+    for (const l of snap.locales) {
+      if (!l || !idSet.has(l.recipeId) || typeof l.country !== 'string' || typeof l.lang !== 'string' || typeof l.slug !== 'string') {
+        return { status: 400, data: { error: 'snapshot locale invalid or not in ids' } };
+      }
+      if (l.intro !== null && typeof l.intro !== 'string') return { status: 400, data: { error: 'snapshot intro invalid' } };
+      stmts.push(
+        ctx.db
+          .prepare('UPDATE recipe_locales SET intro = ? WHERE recipe_id = ? AND country = ? AND lang = ? AND slug = ?')
+          .bind(l.intro, l.recipeId, l.country, l.lang, l.slug),
+      );
+    }
+    for (const sRow of snap.sources) {
+      if (!sRow || typeof sRow.id !== 'string' || !sourceOk.has(sRow.id) || typeof sRow.name !== 'string' || !sRow.name) {
+        return { status: 400, data: { error: 'snapshot source invalid or not used by ids' } };
+      }
+      stmts.push(ctx.db.prepare('UPDATE sources SET name = ? WHERE id = ?').bind(sRow.name, sRow.id));
+    }
+    const counts = { recipes: snap.recipes.length, locales: snap.locales.length, sources: snap.sources.length };
+    if (ctx.dryRun) return { status: 200, data: { dry_run: true, ok: true, op, would_restore: counts } };
+    await ctx.db.batch([...stmts, auditStmt(ctx, 'recipes.set_credit', null, { op: 'restore', ids, restored: counts })]);
+    return { status: 200, data: { op, restored: counts } };
+  }
+
+  // op === 'apply'
+  const authorName = args['authorName'] === undefined ? undefined : str(args['authorName'], MAX_LEN.author);
+  if (args['authorName'] !== undefined && !authorName) return { status: 400, data: { error: 'authorName must be 1-100 characters' } };
+  let from: string | null = null;
+  let to = '';
+  if (args['replace'] !== undefined) {
+    const rep = args['replace'] as { from?: unknown; to?: unknown } | null;
+    from = rep && typeof rep === 'object' ? str(rep.from, 200) : null;
+    if (!from || from.length < 3) return { status: 400, data: { error: 'replace.from must be a literal of 3-200 characters' } };
+    if (!rep || typeof rep.to !== 'string' || rep.to.length > 200) return { status: 400, data: { error: 'replace.to must be a string up to 200 characters' } };
+    to = rep.to;
+    if (to.includes(from)) return { status: 400, data: { error: 'replace.to must not contain replace.from' } };
+  }
+  if (authorName === undefined && from === null) return { status: 400, data: { error: 'authorName and/or replace required' } };
+
+  const snapshot: CreditSnapshot = { recipes: [], locales: [], sources: [] };
+  const stmts: D1PreparedStatement[] = [];
+  if (authorName) {
+    for (const r of recipeRows) {
+      if (r.author_name === authorName) continue;
+      snapshot.recipes.push({ id: r.id, authorName: r.author_name });
+      stmts.push(ctx.db.prepare('UPDATE recipes SET author_name = ? WHERE id = ?').bind(authorName, r.id));
+    }
+  }
+  const sample: { kind: string; id: string; before: string; after: string }[] = [];
+  if (from) {
+    for (const part of chunkIds(ids)) {
+      const q = part.map(() => '?').join(',');
+      const res = await ctx.db
+        .prepare(`SELECT recipe_id, country, lang, slug, intro FROM recipe_locales WHERE recipe_id IN (${q})`)
+        .bind(...part)
+        .all<{ recipe_id: string; country: string; lang: string; slug: string; intro: string | null }>();
+      for (const l of res.results ?? []) {
+        if (!l.intro || !l.intro.includes(from)) continue;
+        const next = l.intro.split(from).join(to);
+        if (next.length > MAX_LEN.intro) return { status: 400, data: { error: 'replacement would exceed intro length', recipe_id: l.recipe_id } };
+        snapshot.locales.push({ recipeId: l.recipe_id, country: l.country, lang: l.lang, slug: l.slug, intro: l.intro });
+        stmts.push(
+          ctx.db
+            .prepare('UPDATE recipe_locales SET intro = ? WHERE recipe_id = ? AND country = ? AND lang = ? AND slug = ?')
+            .bind(next, l.recipe_id, l.country, l.lang, l.slug),
+        );
+        if (sample.length < 3) sample.push({ kind: 'intro', id: `${l.recipe_id}:${l.country}/${l.lang}`, before: l.intro.slice(0, 80), after: next.slice(0, 80) });
+      }
+    }
+    const sourceIds = [...new Set(recipeRows.map((r) => r.source_id))];
+    for (const part of chunkIds(sourceIds)) {
+      const q = part.map(() => '?').join(',');
+      const shared = await ctx.db
+        .prepare(`SELECT DISTINCT source_id FROM recipes WHERE source_id IN (${q}) AND id NOT IN (${ids.map(() => '?').join(',')})`)
+        .bind(...part, ...ids)
+        .all<{ source_id: string }>();
+      const sharedIds = (shared.results ?? []).map((x) => x.source_id);
+      const res = await ctx.db
+        .prepare(`SELECT id, name FROM sources WHERE id IN (${q})`)
+        .bind(...part)
+        .all<{ id: string; name: string }>();
+      for (const srow of res.results ?? []) {
+        if (!srow.name.includes(from)) continue;
+        if (sharedIds.includes(srow.id)) {
+          return { status: 409, data: { error: 'source is shared with recipes outside ids; not renamed', source_id: srow.id } };
+        }
+        const next = srow.name.split(from).join(to);
+        if (!next.trim()) return { status: 400, data: { error: 'replacement would empty a source name', source_id: srow.id } };
+        snapshot.sources.push({ id: srow.id, name: srow.name });
+        stmts.push(ctx.db.prepare('UPDATE sources SET name = ? WHERE id = ?').bind(next, srow.id));
+        if (sample.length < 4) sample.push({ kind: 'source', id: srow.id, before: srow.name.slice(0, 80), after: next.slice(0, 80) });
+      }
+    }
+  }
+  const counts = { recipes: snapshot.recipes.length, locales: snapshot.locales.length, sources: snapshot.sources.length };
+  if (ctx.dryRun) {
+    return { status: 200, data: { dry_run: true, ok: true, op, ids: ids.length, would_change: counts, sample, snapshot } };
+  }
+  if (stmts.length === 0) return { status: 200, data: { op, changed: counts, snapshot, note: 'nothing to change' } };
+  await ctx.db.batch([
+    ...stmts,
+    auditStmt(ctx, 'recipes.set_credit', null, { op, ids, authorName: authorName ?? null, replace: from ? { from, to } : null, changed: counts, snapshot }),
+  ]);
+  return { status: 200, data: { op, changed: counts, snapshot } };
+}
+
 async function callSourcesClearRights(ctx: CallCtx, args: Record<string, unknown>): Promise<CallResult> {
   const id = str(args['id'], 64);
   const notes = str(args['notes'], 2000);
@@ -2412,6 +2592,8 @@ async function dispatch(ctx: CallCtx, name: string, args: Record<string, unknown
       return callModerateDraftPhoto(ctx, args);
     case 'sources.update':
       return callSourcesUpdate(ctx, args);
+    case 'recipes.set_credit':
+      return callSetCredit(ctx, args);
     case 'sources.clear_rights':
       return callSourcesClearRights(ctx, args);
     case 'recipes.set_image':
