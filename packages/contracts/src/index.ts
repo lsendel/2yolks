@@ -183,6 +183,7 @@ export interface UiStrings {
   recipesWord: string;
   testingShort: string;
   emptyCategory: string;
+  emptyCooks: string;
   timePrep: string;
   timeCook: string;
   timeRest: string;
@@ -262,7 +263,7 @@ const UI_STRINGS: Record<string, UiStrings> = {
     browseByCountry: 'Browse by country', allRecipes: 'All recipes',
     categories: 'Categories', allCategories: 'All', skipToContent: 'Skip to content',
     recipeWord: 'recipe', recipesWord: 'recipes',
-    testingShort: 'How we test', emptyCategory: 'No recipes in this category yet.',
+    testingShort: 'How we test', emptyCategory: 'No recipes in this category yet.', emptyCooks: 'No cooks to list yet.',
     timePrep: 'Prep', timeCook: 'Cook', timeRest: 'Rest', timeTotal: 'Total',
     imageIllustrationNote: 'Illustration generated for this recipe - not a photo of the cooked dish.',
     imageLabelPhoto: 'Photo',
@@ -321,7 +322,7 @@ const UI_STRINGS: Record<string, UiStrings> = {
     browseByCountry: 'Explora por pa\u00eds', allRecipes: 'Todas las recetas',
     categories: 'Categor\u00edas', allCategories: 'Todas', skipToContent: 'Saltar al contenido',
     recipeWord: 'receta', recipesWord: 'recetas',
-    testingShort: 'C\u00f3mo probamos', emptyCategory: 'A\u00fan no hay recetas en esta categor\u00eda.',
+    testingShort: 'C\u00f3mo probamos', emptyCategory: 'A\u00fan no hay recetas en esta categor\u00eda.', emptyCooks: 'A\u00fan no hay cocineros para mostrar.',
     timePrep: 'Preparaci\u00f3n', timeCook: 'Cocci\u00f3n', timeRest: 'Reposo', timeTotal: 'Total',
     imageIllustrationNote: 'Ilustraci\u00f3n generada para esta receta: no es una foto del plato cocinado.',
     imageLabelPhoto: 'Foto',
@@ -380,7 +381,7 @@ const UI_STRINGS: Record<string, UiStrings> = {
     browseByCountry: 'Explorer par pays', allRecipes: 'Toutes les recetas'.replace('recetas', 'recettes'),
     categories: 'Cat\u00e9gories', allCategories: 'Toutes', skipToContent: 'Aller au contenu',
     recipeWord: 'recette', recipesWord: 'recettes',
-    testingShort: 'Comment nous testons', emptyCategory: 'Aucune recette dans cette cat\u00e9gorie pour le moment.',
+    testingShort: 'Comment nous testons', emptyCategory: 'Aucune recette dans cette cat\u00e9gorie pour le moment.', emptyCooks: 'Aucun cuisinier \u00e0 afficher pour le moment.',
     timePrep: 'Pr\u00e9paration', timeCook: 'Cuisson', timeRest: 'Repos', timeTotal: 'Total',
     imageIllustrationNote: 'Illustration g\u00e9n\u00e9r\u00e9e pour cette recette - ce n\u2019est pas une photo du plat cuisin\u00e9.',
     imageLabelPhoto: 'Photo',

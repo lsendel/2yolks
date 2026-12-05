@@ -2154,6 +2154,18 @@ export function HubDirectoryPage({
           <h1>{title}</h1>
           <p>{intro}</p>
         </div>
+        {items.length === 0 ? (
+          <div className="empty-note empty-search-card">
+            <EmptySkilletIllustration />
+            <p>{t.emptyCooks}</p>
+            <div className="empty-actions">
+              <a className="empty-share-link" href={`/account/recipes/new${lq}`}>
+                <SocialIcon name="plus" />
+                {t.emptyShareCta}
+              </a>
+            </div>
+          </div>
+        ) : (
         <ul className="hub-directory-grid">
           {items.map((it) => (
             <li key={it.slug} className="hub-directory-card">
@@ -2168,6 +2180,7 @@ export function HubDirectoryPage({
             </li>
           ))}
         </ul>
+        )}
       </section>
     </main>
   );
