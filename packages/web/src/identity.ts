@@ -374,7 +374,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon{display:none;}
 .active-filter-chip{background:#1c1c20 !important;border-color:var(--yolk-gold) !important;color:var(--yolk-gold) !important;font-weight:650 !important;}
 .inferred-note{margin:.5rem 0 1rem;padding:.6rem .9rem;border-left:4px solid var(--yolk-gold);background:var(--obsidian-elev);color:#e4e4e7;border-radius:var(--btn-radius);font-size:.86rem;}
 .search-results-bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin:.75rem 0 1rem;}
-.search-count{margin:0;font-size:.9rem;font-weight:650;color:#d4d4d8;}
+.search-count{margin:0;font-family:inherit;font-size:.9rem;font-weight:650;line-height:inherit;letter-spacing:normal;text-transform:none;color:#d4d4d8;}
 .pagination{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:1.75rem;padding-top:1rem;border-top:1px solid #26262a;}
 .pagination-info{font-size:.88rem;color:#d4d4d8;}
 
