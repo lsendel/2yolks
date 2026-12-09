@@ -17,3 +17,7 @@ export function isSupportedLang(v: unknown): v is SupportedLang {
 export function normalizeLang(v: unknown): SupportedLang {
   return isSupportedLang(v) ? v : DEFAULT_LANG;
 }
+
+/** Each language's own name. Typed as a full Record so adding a language to
+ * SUPPORTED_LANGS fails typecheck until its label is added here. */
+export const LANG_LABELS: Record<SupportedLang, string> = { en: 'English', es: 'Español', fr: 'Français' };
