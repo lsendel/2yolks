@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import { normalizeLang, isSupportedLang } from '@2yolks/contracts';
 import type { Context } from 'hono';
 import { getCookie } from 'hono/cookie';
 import { eq, and, ne, isNotNull, desc } from 'drizzle-orm';
@@ -260,7 +261,7 @@ app.get('/api/v1/recipes', async (c) => {
 
 app.get('/api/v1/search/suggest', async (c) => {
   const requested = c.req.query('lang') ?? 'en';
-  const lang = ['en', 'es', 'fr'].includes(requested) ? requested : 'en';
+  const lang = normalizeLang(requested);
   const q = (c.req.query('q') ?? '').trim().slice(0, 80);
   if (!q) return c.json({ recipes: [], categories: [], ingredients: [] }, 200, { 'cache-control': 'public, max-age=120' });
   const db = createDb(c.env.DB);
@@ -571,13 +572,13 @@ async function loadDiscoveryRecipeRows(db: ReturnType<typeof createDb>, demo: bo
 
 function discoveryLang(c: Context<{ Bindings: Bindings }>): { lang: string; explicit: string | null } {
   const requested = c.req.query('lang');
-  const explicit = ['en', 'es', 'fr'].includes(requested ?? '') ? requested! : null;
+  const explicit = isSupportedLang(requested) ? requested : null;
   return { lang: explicit ?? browserLang(c.req.header('accept-language')), explicit };
 }
 
 app.get('/recipes', async (c) => {
   const requestedLang = c.req.query('lang');
-  const lang = ['en', 'es', 'fr'].includes(requestedLang ?? '') ? requestedLang! : 'en';
+  const lang = normalizeLang(requestedLang);
   const db = createDb(c.env.DB);
   const rows = await loadDiscoveryRecipeRows(db, demoAllowed(c));
   const nav = await siteNav(db, demoAllowed(c), lang, new URL(c.req.url));
@@ -593,7 +594,7 @@ app.get('/recipes/:category', async (c) => {
   const selected = discoveryRecipes(await loadDiscoveryRecipeRows(db, demoAllowed(c)), lang);
   const items = selected.filter((r) => r.category === cat);
   const hero = items.find((r) => r.imageId && r.imageStyle === 'photo') ?? items.find((r) => r.imageId && r.imageStyle);
-  const l = lang === 'es' || lang === 'fr' ? lang : 'en';
+  const l = normalizeLang(lang);
   const lq = l === 'en' ? '' : `?lang=${l}`;
   const title = categoryLabel(cat, l) ?? cat;
   const intro = CATEGORY_INTROS[cat][l];
@@ -630,7 +631,7 @@ app.get('/recipes/:category', async (c) => {
 
 app.get('/collections', async (c) => {
   const { lang } = discoveryLang(c);
-  const l = lang === 'es' || lang === 'fr' ? lang : 'en';
+  const l = normalizeLang(lang);
   const lq = l === 'en' ? '' : `?lang=${l}`;
   const db = createDb(c.env.DB);
   const selected = discoveryRecipes(await loadDiscoveryRecipeRows(db, demoAllowed(c)), l);
@@ -661,7 +662,7 @@ app.get('/collections/:slug', async (c) => {
   const slug = c.req.param('slug');
   if (!isCollectionSlug(slug)) return c.notFound();
   const { lang } = discoveryLang(c);
-  const l = lang === 'es' || lang === 'fr' ? lang : 'en';
+  const l = normalizeLang(lang);
   const lq = l === 'en' ? '' : `?lang=${l}`;
   const db = createDb(c.env.DB);
   const selected = discoveryRecipes(await loadDiscoveryRecipeRows(db, demoAllowed(c)), l);
@@ -709,7 +710,7 @@ app.get('/collections/:slug', async (c) => {
 
 app.get('/cuisine', async (c) => {
   const { lang } = discoveryLang(c);
-  const l = lang === 'es' || lang === 'fr' ? lang : 'en';
+  const l = normalizeLang(lang);
   const lq = l === 'en' ? '' : `?lang=${l}`;
   const db = createDb(c.env.DB);
   const selected = discoveryRecipes(await loadDiscoveryRecipeRows(db, demoAllowed(c)), l);
@@ -740,7 +741,7 @@ app.get('/cuisine/:slug', async (c) => {
   const canonicalSlug = resolveCuisineSlug(rawSlug);
   if (!canonicalSlug) return c.notFound();
   const { lang } = discoveryLang(c);
-  const l = lang === 'es' || lang === 'fr' ? lang : 'en';
+  const l = normalizeLang(lang);
   const lq = l === 'en' ? '' : `?lang=${l}`;
   if (rawSlug !== canonicalSlug) {
     return c.redirect(`/cuisine/${canonicalSlug}${lq}`, 301);
@@ -787,7 +788,7 @@ app.get('/cuisine/:slug', async (c) => {
 
 app.get('/cooks', async (c) => {
   const { lang } = discoveryLang(c);
-  const l = lang === 'es' || lang === 'fr' ? lang : 'en';
+  const l = normalizeLang(lang);
   const lq = l === 'en' ? '' : `?lang=${l}`;
   const db = createDb(c.env.DB);
   const selected = discoveryRecipes(await loadDiscoveryRecipeRows(db, demoAllowed(c)), l);
@@ -826,7 +827,7 @@ app.get('/cooks', async (c) => {
 app.get('/cooks/:slug', async (c) => {
   const slug = c.req.param('slug').toLowerCase();
   const { lang } = discoveryLang(c);
-  const l = lang === 'es' || lang === 'fr' ? lang : 'en';
+  const l = normalizeLang(lang);
   const lq = l === 'en' ? '' : `?lang=${l}`;
   const db = createDb(c.env.DB);
   const selected = discoveryRecipes(await loadDiscoveryRecipeRows(db, demoAllowed(c)), l);
@@ -927,7 +928,7 @@ app.get('/search', async (c) => {
 
 app.get('/saved', async (c) => {
   const requested = c.req.query('lang');
-  const lang = ['en', 'es', 'fr'].includes(requested ?? '') ? requested! : 'en';
+  const lang = normalizeLang(requested);
   const db = createDb(c.env.DB);
   const user = await readSessionUser(c.env.DB, getCookie(c, SESSION_COOKIE));
   const savedIds = user ? await loadSavedRecipeIds(c.env.DB, user.id) : [];
@@ -956,7 +957,7 @@ app.get('/', async (c) => {
   // Pick 2A: an explicit ?lang= always wins; otherwise the browser's
   // Accept-Language defaults the catalogue language and the homepage shows
   // the visible switcher confirmation.
-  const explicit=['en','es','fr'].includes(requestedLang??'')?requestedLang!:null;
+  const explicit = isSupportedLang(requestedLang) ? requestedLang : null;
   const lang=explicit ?? browserLang(c.req.header('accept-language'));
   const cat=c.req.query('cat');
   const activeCategory=cat && isRecipeCategorySlug(cat)?cat:null;
@@ -1111,7 +1112,7 @@ const countryHome = async (c: Context<{ Bindings: Bindings }>) => {
 };
 const staticLang = (c: Context<{ Bindings: Bindings }>) => {
   const q = c.req.query('lang');
-  return q === 'es' || q === 'fr' ? q : 'en';
+  return normalizeLang(q);
 };
 app.get('/about', async (c) => {
   const l = staticLang(c);
