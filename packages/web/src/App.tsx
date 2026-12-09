@@ -370,6 +370,7 @@ export function SiteFooter({ nav = [], lang = 'en' }: { nav?: SiteNavItem[]; lan
           <a href={`/about${lq}`}>{t.about}</a>
           <a href={`/how-we-test${lq}`}>{t.testingShort}</a>
           <a href={`/privacy${lq}`}>{lang === 'es' ? 'Privacidad' : lang === 'fr' ? 'Confidentialité' : 'Privacy'}</a>
+          <a href="mailto:contact@2yolks.com">{lang === 'es' ? 'Contacto' : 'Contact'}</a>
         </nav>
       </div>
       <p className="footer-fine">
@@ -2352,6 +2353,7 @@ export function AboutView({ lang = 'en' }: { lang?: string }) {
         <p>2yolks es un sitio de recetas internacionales. Lee las mismas recetas en ingl&eacute;s, espa&ntilde;ol o franc&eacute;s: el idioma cambia la experiencia de lectura, no la cocina.</p>
         <p>Escribimos las recetas con nuestras propias palabras a partir de t&eacute;cnicas culinarias documentadas, o las recibimos de cocineros que confirman sus derechos. Solo publicamos recetas cuya fuente ha sido verificada.</p>
         <p>Cada receta indica con total honestidad si ya fue cocinada o si est&aacute; marcada como a&uacute;n no probada. <a href="/how-we-test?lang=es">C&oacute;mo probamos y etiquetamos las recetas</a>.</p>
+        <p>&iquest;Preguntas, correcciones o un problema con una receta? Escr&iacute;benos a <a href="mailto:contact@2yolks.com">contact@2yolks.com</a>.</p>
       </main>
     );
   }
@@ -2362,6 +2364,7 @@ export function AboutView({ lang = 'en' }: { lang?: string }) {
         <p>2yolks est un site de recettes internationales. Lisez les m&ecirc;mes recettes en anglais, espagnol ou fran&ccedil;ais : la langue change l&apos;exp&eacute;rience de lecture, pas la cuisine.</p>
         <p>Les recettes sont r&eacute;dig&eacute;es avec nos propres mots &agrave; partir de techniques document&eacute;es ou partag&eacute;es par des cuisiniers ayant confirm&eacute; leurs droits. Aucune recette n&apos;est publi&eacute;e sans v&eacute;rification.</p>
         <p>Chaque recette indique honn&ecirc;tement son statut de test en cuisine. <a href="/how-we-test?lang=fr">Comment nous testons et &eacute;tiquetons les recettes</a>.</p>
+        <p>Questions, corrections ou un probl&egrave;me avec une recette&nbsp;? &Eacute;crivez-nous &agrave; <a href="mailto:contact@2yolks.com">contact@2yolks.com</a>.</p>
       </main>
     );
   }
@@ -2371,6 +2374,7 @@ export function AboutView({ lang = 'en' }: { lang?: string }) {
       <p>2yolks is an international recipe site. Read the same recipes in English, Spanish or French. Language changes the reading experience, not the cuisine.</p>
       <p>Recipes are written for 2yolks in our own words, from standard, widely documented techniques, or contributed by home cooks with verified rights. We do not copy text or photos from other sites. A recipe is only shown when its source has been cleared for use.</p>
       <p>Every recipe carries an honest kitchen status label until a person cooks it and signs it off. <a href="/how-we-test">How we test and label recipes</a>.</p>
+      <p>Questions, corrections or a problem with a recipe? Write to <a href="mailto:contact@2yolks.com">contact@2yolks.com</a>.</p>
     </main>
   );
 }
