@@ -57,7 +57,7 @@ export function splitUnit(rest: string): { unit: string; after: string; written:
   return { unit, after: m[2] ?? '', written: m[1]! };
 }
 
-interface Line { qty: number | null; qtyEnd: number | null; unit: string | null; written: string; text: string; convertedText?: string }
+interface Line { qtyText?: string; qty: number | null; qtyEnd: number | null; unit: string | null; written: string; text: string; convertedText?: string }
 
 function analyzeStringRest(rest: string): { su: ReturnType<typeof splitUnit>; convertedAfter?: string } {
   const su = splitUnit(rest);
@@ -89,7 +89,7 @@ function toLine(entry: IngredientEntry): Line {
     const { su, convertedAfter } = analyzeStringRest(p.rest);
     return su
       ? { qty: p.qty, qtyEnd: p.qtyEnd, unit: su.unit, written: su.written, text: su.after, convertedText: convertedAfter }
-      : { qty: p.qty, qtyEnd: p.qtyEnd, unit: null, written: '', text: p.rest };
+      : { qty: p.qty, qtyEnd: p.qtyEnd, unit: null, written: '', text: p.rest, qtyText: splitUnit(p.rest) ? p.qtyText : undefined };
   }
   const s = entry as StructuredIngredient;
   const text = s.note ? `${s.name}, ${s.note}` : s.name;
@@ -115,7 +115,10 @@ export function renderIngredient(entry: IngredientEntry, lang: string, system: U
   if (l.qty === null) return l.text;
   if (!l.unit) {
     const unitPart = l.written && typeof entry !== 'string' ? ` ${l.written}` : '';
-    return `${fmtRange(l.qty * mult, l.qtyEnd === null ? null : l.qtyEnd * mult)}${unitPart} ${l.text}`.trim();
+    // A decimal the author wrote ("1.4 kg / 3 lb ...") stays as written: it is
+    // not a quantity this renderer converted, so no unicode-fraction rewrite.
+    const shown = l.qtyText && mult === 1 ? l.qtyText : fmtRange(l.qty * mult, l.qtyEnd === null ? null : l.qtyEnd * mult);
+    return `${shown}${unitPart} ${l.text}`.trim();
   }
   const a = convertQuantity({ qty: l.qty * mult, unit: l.unit }, system);
   if (!a) return `${fmtRange(l.qty * mult, l.qtyEnd === null ? null : l.qtyEnd * mult)} ${asWritten(l, mult, typeof entry !== 'string', lang)} ${typeof entry !== 'string' ? joinText(lang, l.text) : l.text}`.trim();

@@ -111,7 +111,7 @@ describe('parseIngredient', () => {
     expect(parseIngredient('2 eggs')).toEqual({ qty: 2, qtyEnd: null, rest: 'eggs' });
   });
   it('parses decimals and fractions', () => {
-    expect(parseIngredient('2.5 cups flour')).toEqual({ qty: 2.5, qtyEnd: null, rest: 'cups flour' });
+    expect(parseIngredient('2.5 cups flour')).toEqual({ qty: 2.5, qtyEnd: null, rest: 'cups flour', qtyText: '2.5' });
     expect(parseIngredient('1/2 tsp salt')).toEqual({ qty: 0.5, qtyEnd: null, rest: 'tsp salt' });
     expect(parseIngredient('1 1/2 cups milk')).toEqual({ qty: 1.5, qtyEnd: null, rest: 'cups milk' });
   });
