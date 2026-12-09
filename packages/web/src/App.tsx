@@ -2090,7 +2090,7 @@ export function HubPage({
           </nav>
         ) : null}
         <div className="search-results-bar">
-          <p className="search-count">{recipes.length} {recipes.length === 1 ? t.recipeWord : t.recipesWord}</p>
+          <h2 className="search-count">{recipes.length} {recipes.length === 1 ? t.recipeWord : t.recipesWord}</h2>
           <div className="view-toggle" role="group" aria-label={d.index} data-view-toggle>
             <button type="button" data-view-btn="grid" aria-pressed="true" title={t.viewGrid}>
               <SocialIcon name="grid" />
