@@ -18,12 +18,13 @@ const ALIASES: Record<string, string> = {
   tbsp: 'tbsp', tablespoon: 'tbsp', tablespoons: 'tbsp', cucharada: 'tbsp', cucharadas: 'tbsp',
   cup: 'cup', cups: 'cup', taza: 'cup', tazas: 'cup', tasse: 'cup', tasses: 'cup',
   qt: 'qt', quart: 'qt', quarts: 'qt',
-  // Italian
-  grammo: 'g', grammi: 'g', chilo: 'kg', litri: 'l', oncia: 'oz', oncie: 'oz', libbra: 'lb', libbre: 'lb',
+  // Italian. Plural of 'oncia' is 'once'; 'oncie' stays as typo tolerance.
+  grammo: 'g', grammi: 'g', chilo: 'kg', chilogrammo: 'kg', chilogrammi: 'kg', litri: 'l', millilitro: 'ml', millilitri: 'ml',
+  oncia: 'oz', once: 'oz', oncie: 'oz', libbra: 'lb', libbre: 'lb',
   cucchiaio: 'tbsp', cucchiai: 'tbsp', cucchiaino: 'tsp', cucchiaini: 'tsp', tazza: 'cup', tazze: 'cup',
   // Portuguese (Portugal). 'colher' alone is ambiguous (soup vs tea spoon) and stays unmapped.
-  grama: 'g', gramas: 'g', quilo: 'kg', quilos: 'kg', quilograma: 'kg', 'on\u00e7a': 'oz', 'on\u00e7as': 'oz',
-  'ch\u00e1vena': 'cup', 'ch\u00e1venas': 'cup',
+  grama: 'g', gramas: 'g', quilo: 'kg', quilos: 'kg', quilograma: 'kg', quilogramas: 'kg', 'on\u00e7a': 'oz', 'on\u00e7as': 'oz',
+  mililitro: 'ml', mililitros: 'ml', 'ch\u00e1vena': 'cup', 'ch\u00e1venas': 'cup',
 };
 
 const LABELS: Record<string, Record<string, [string, string]>> = {
