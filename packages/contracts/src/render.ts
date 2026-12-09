@@ -18,12 +18,20 @@ const ALIASES: Record<string, string> = {
   tbsp: 'tbsp', tablespoon: 'tbsp', tablespoons: 'tbsp', cucharada: 'tbsp', cucharadas: 'tbsp',
   cup: 'cup', cups: 'cup', taza: 'cup', tazas: 'cup', tasse: 'cup', tasses: 'cup',
   qt: 'qt', quart: 'qt', quarts: 'qt',
+  // Italian
+  grammo: 'g', grammi: 'g', chilo: 'kg', litri: 'l', oncia: 'oz', oncie: 'oz', libbra: 'lb', libbre: 'lb',
+  cucchiaio: 'tbsp', cucchiai: 'tbsp', cucchiaino: 'tsp', cucchiaini: 'tsp', tazza: 'cup', tazze: 'cup',
+  // Portuguese (Portugal). 'colher' alone is ambiguous (soup vs tea spoon) and stays unmapped.
+  grama: 'g', gramas: 'g', quilo: 'kg', quilos: 'kg', quilograma: 'kg', 'on\u00e7a': 'oz', 'on\u00e7as': 'oz',
+  'ch\u00e1vena': 'cup', 'ch\u00e1venas': 'cup',
 };
 
 const LABELS: Record<string, Record<string, [string, string]>> = {
   en: {},
   es: { cup: ['taza', 'tazas'], tbsp: ['cucharada', 'cucharadas'], tsp: ['cucharadita', 'cucharaditas'], oz: ['oz', 'oz'], lb: ['lb', 'lb'] },
   fr: { cup: ['tasse', 'tasses'], tbsp: ['c. \u00e0 soupe', 'c. \u00e0 soupe'], tsp: ['c. \u00e0 caf\u00e9', 'c. \u00e0 caf\u00e9'] },
+  it: { cup: ['tazza', 'tazze'], tbsp: ['cucchiaio', 'cucchiai'], tsp: ['cucchiaino', 'cucchiaini'], oz: ['oz', 'oz'], lb: ['lb', 'lb'] },
+  pt: { cup: ['ch\u00e1vena', 'ch\u00e1venas'], tbsp: ['colher de sopa', 'colheres de sopa'], tsp: ['colher de ch\u00e1', 'colheres de ch\u00e1'], oz: ['oz', 'oz'], lb: ['lb', 'lb'] },
 };
 
 function label(unit: string, lang: string, qty = 1): string {
@@ -42,6 +50,15 @@ function joinText(lang: string, text: string): string {
   if (lang === 'fr') {
     if (/^(de|d'|d\u2019|du|des)[\s'\u2019]/i.test(text)) return text;
     return /^[aeiouyh\u00e0\u00e2\u00e9\u00e8\u00ea\u0153]/i.test(text) ? `d\u2019${text}` : `de ${text}`;
+  }
+  if (lang === 'it') {
+    if (/^(di|del|della|dello|dei|degli)\s/i.test(text) || /^dell['\u2019]/i.test(text) || /^d['\u2019]/i.test(text)) return text;
+    // no 'y': in Italian it is consonantal here ("di yogurt", not "d'yogurt")
+    return /^[aeiou\u00e0\u00e8\u00e9\u00ec\u00f2\u00f9]/i.test(text) ? `d\u2019${text}` : `di ${text}`;
+  }
+  if (lang === 'pt') {
+    if (/^(de|do|da|dos|das)\s/i.test(text) || /^d['\u2019]/i.test(text)) return text;
+    return `de ${text}`;
   }
   return text;
 }
@@ -99,7 +116,11 @@ function toLine(entry: IngredientEntry): Line {
 function asWritten(l: Line, mult: number, structured = false, lang = 'en'): string {
   if (structured && l.unit) return label(l.unit, lang, (l.qtyEnd ?? l.qty ?? 1) * mult);
   const q = (l.qtyEnd ?? l.qty ?? 1) * mult;
-  if (l.unit === 'cup' && /^(cup|taza|tasse)$/i.test(l.written)) return label('cup', /^taza$/i.test(l.written) ? 'es' : /^tasse$/i.test(l.written) ? 'fr' : 'en', q);
+  const cupWord = /^(cup|taza|tasse|tazza|ch\u00e1vena)$/i.exec(l.written)?.[1]?.toLowerCase();
+  if (l.unit === 'cup' && cupWord) {
+    const cupLang = cupWord === 'taza' ? 'es' : cupWord === 'tasse' ? 'fr' : cupWord === 'tazza' ? 'it' : cupWord === 'ch\u00e1vena' ? 'pt' : 'en';
+    return label('cup', cupLang, q);
+  }
   return l.written || label(l.unit!, 'en');
 }
 
