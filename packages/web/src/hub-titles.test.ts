@@ -27,6 +27,13 @@ describe('hub and search page titles (TITLE_LENGTH)', () => {
     expect(renderHubPage({ ...HUB, lang: 'en', recipes: ROWS.slice(0, 1) }, { canonicalPath: '/recipes/x' })).toContain('<title>Dumplings - 1 recipe - 2yolks</title>');
     expect(renderHubPage({ ...HUB, kind: 'cook', slug: 'sam-t', title: 'Sam T', lang: 'en', recipes: ROWS.slice(0, 1) }, { canonicalPath: '/cooks/sam-t' })).toContain('<title>Sam T - 1 recipe - 2yolks</title>');
   });
+  it('hub pages keep heading order: the result count is an h2 before the h3 cards', () => {
+    const html = renderHubPage({ ...HUB, lang: 'en' }, { canonicalPath: '/recipes/dumplings' });
+    const h2 = html.indexOf('<h2 class="search-count">');
+    const h3 = html.indexOf('<h3');
+    expect(h2).toBeGreaterThan(-1);
+    expect(h3).toBeGreaterThan(h2);
+  });
   it('search titles are descriptive in en and es, fr unchanged', () => {
     const result = { items: [], allMatched: [], total: 0, page: 1, pageSize: 24, totalPages: 0, usedFuzzy: false, suggestions: [], unfilteredCount: 0, activeFilterCount: 0 };
     expect(renderSearchPage({ lang: 'en', query: {}, result, cuisines: [], categories: [] })).toContain('<title>Search and filter recipes - 2yolks</title>');
