@@ -1,5 +1,5 @@
 import type { RecipePage, IngredientEntry, DietTag, DifficultyLevel, TimeBucket, SearchQuery, SearchResult, PantryMatchInfo } from '@2yolks/contracts';
-import { normalizeLang, SUPPORTED_LANGS } from '@2yolks/contracts';
+import { normalizeLang, SUPPORTED_LANGS, LANG_LABELS } from '@2yolks/contracts';
 import {
   SCALE_MULTIPLIERS,
   defaultUnitSystem,
@@ -624,7 +624,7 @@ export function groupRecipes(rows: RecipeRow[], country: string): RecipeGroup[] 
   return groups.sort((a, b) => a.primary.title.localeCompare(b.primary.title));
 }
 
-const LANG_NAMES: Record<string, string> = { en: 'English', es: 'Español', fr: 'Français' };
+const LANG_NAMES: Record<string, string> = LANG_LABELS;
 
 export function RecipeCard({
   group,
