@@ -460,7 +460,7 @@ export function renderHowWeTest(nav?: SiteNavItem[], origin = 'https://2yolks.co
 export function renderSearchPage(props: SearchPageProps, nav?: SiteNavItem[], origin = 'https://2yolks.com'): string {
   const lang = normalizeLang(props.lang);
   const q = props.query.q?.trim();
-  const baseTitle = lang === 'es' ? 'Buscar recetas - 2yolks' : lang === 'fr' ? 'Rechercher une recette - 2yolks' : 'Search recipes - 2yolks';
+  const baseTitle = lang === 'es' ? 'Buscar y filtrar recetas - 2yolks' : lang === 'fr' ? 'Rechercher une recette - 2yolks' : 'Search and filter recipes - 2yolks';
   const title = q ? `${q} — ${baseTitle}` : baseTitle;
   const description = lang === 'es'
     ? 'Busca y filtra recetas por tiempo, categoría, dieta, cocina y preparación sin horno.'
@@ -521,7 +521,9 @@ export function renderHubPage(
   const origin = opts.origin ?? 'https://2yolks.com';
   const lang = normalizeLang(props.lang);
   const lq = lang === 'en' ? '' : `?lang=${lang}`;
-  const title = `${props.title} - 2yolks`;
+  const count = props.recipes.length;
+  const u = uiStrings(lang);
+  const title = `${props.title} - ${count} ${count === 1 ? u.recipeWord : u.recipesWord} - 2yolks`;
   const canonicalUrl = `${origin}${opts.canonicalPath}${lq}`;
   const ogImg = props.heroImage?.style === 'photo'
     ? `${origin}/img/recipe/${props.heroImage.id}`
