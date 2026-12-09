@@ -1,4 +1,5 @@
 import { analyticsConsentHtml } from './analyticsConsent';
+import { normalizeLang, SUPPORTED_LANGS } from '@2yolks/contracts';
 import { renderToString } from 'react-dom/server';
 
 // Re-exported for the worker's JSON feed route (same per-recipe language
@@ -233,7 +234,7 @@ const HOME_SEO: Record<string, { title: string; description: string; locale: str
  * Luis's pick 2A (2026-11-19): the browser language only DEFAULTS the
  * catalogue language; the visible switcher confirmation stays on screen. */
 export function browserLang(header: string | null | undefined): string {
-  const supported = ['en', 'es', 'fr'];
+  const supported: readonly string[] = SUPPORTED_LANGS;
   if (!header) return 'en';
   const parsed = header
     .split(',')
@@ -267,7 +268,7 @@ export function renderHome(props: HomeProps, nav?: SiteNavItem[], origin = 'http
       '@type': 'WebSite',
       name: '2yolks',
       url: `${origin}/`,
-      inLanguage: ['en', 'es', 'fr'],
+      inLanguage: [...SUPPORTED_LANGS],
       description: seo.description,
       publisher: { '@type': 'Organization', name: '2yolks', url: `${origin}/` },
     },
@@ -396,7 +397,7 @@ function staticAlternates(origin: string, path: string) {
 }
 
 export function renderPrivacy(nav?: SiteNavItem[], origin = 'https://2yolks.com', lang = 'en'): string {
-  const l = ['en', 'es', 'fr'].includes(lang) ? lang : 'en';
+  const l = normalizeLang(lang);
   const title = l === 'es' ? 'Privacidad - 2yolks' : l === 'fr' ? 'Confidentialité - 2yolks' : 'Privacy - 2yolks';
   const description = l === 'es'
     ? 'Cómo gestiona 2yolks la privacidad: lectura sin cookies y borradores privados.'
@@ -415,7 +416,7 @@ export function renderPrivacy(nav?: SiteNavItem[], origin = 'https://2yolks.com'
 }
 
 export function renderAbout(nav?: SiteNavItem[], origin = 'https://2yolks.com', lang = 'en'): string {
-  const l = ['en', 'es', 'fr'].includes(lang) ? lang : 'en';
+  const l = normalizeLang(lang);
   const title = l === 'es' ? 'Acerca de 2yolks' : l === 'fr' ? 'À propos de 2yolks' : 'About 2yolks';
   const description = l === 'es'
     ? '2yolks es una plataforma internacional de recetas en español, inglés y francés con etiquetas honestas.'
@@ -434,7 +435,7 @@ export function renderAbout(nav?: SiteNavItem[], origin = 'https://2yolks.com', 
 }
 
 export function renderHowWeTest(nav?: SiteNavItem[], origin = 'https://2yolks.com', lang = 'en'): string {
-  const l = ['en', 'es', 'fr'].includes(lang) ? lang : 'en';
+  const l = normalizeLang(lang);
   const title = l === 'es'
     ? 'Cómo probamos y etiquetamos las recetas - 2yolks'
     : l === 'fr'
@@ -457,7 +458,7 @@ export function renderHowWeTest(nav?: SiteNavItem[], origin = 'https://2yolks.co
 }
 
 export function renderSearchPage(props: SearchPageProps, nav?: SiteNavItem[], origin = 'https://2yolks.com'): string {
-  const lang = ['en', 'es', 'fr'].includes(props.lang) ? props.lang : 'en';
+  const lang = normalizeLang(props.lang);
   const q = props.query.q?.trim();
   const baseTitle = lang === 'es' ? 'Buscar recetas - 2yolks' : lang === 'fr' ? 'Rechercher une recette - 2yolks' : 'Search recipes - 2yolks';
   const title = q ? `${q} — ${baseTitle}` : baseTitle;
@@ -518,7 +519,7 @@ export function renderHubPage(
   opts: { canonicalPath: string; nav?: SiteNavItem[]; origin?: string; parentLabel?: string; parentPath?: string },
 ): string {
   const origin = opts.origin ?? 'https://2yolks.com';
-  const lang = ['en', 'es', 'fr'].includes(props.lang) ? props.lang : 'en';
+  const lang = normalizeLang(props.lang);
   const lq = lang === 'en' ? '' : `?lang=${lang}`;
   const title = `${props.title} - 2yolks`;
   const canonicalUrl = `${origin}${opts.canonicalPath}${lq}`;
@@ -580,7 +581,7 @@ export function renderHubDirectoryPage(
   opts: { canonicalPath: string; nav?: SiteNavItem[]; origin?: string },
 ): string {
   const origin = opts.origin ?? 'https://2yolks.com';
-  const lang = ['en', 'es', 'fr'].includes(props.lang) ? props.lang : 'en';
+  const lang = normalizeLang(props.lang);
   const lq = lang === 'en' ? '' : `?lang=${lang}`;
   const title = `${props.title} - 2yolks`;
   const canonicalUrl = `${origin}${opts.canonicalPath}${lq}`;
@@ -616,7 +617,7 @@ export function renderSavedPage(
   nav?: SiteNavItem[],
   _origin = 'https://2yolks.com',
 ): string {
-  const lang = ['en', 'es', 'fr'].includes(props.lang) ? props.lang : 'en';
+  const lang = normalizeLang(props.lang);
   const title = `${uiStrings(lang).savedNav} - 2yolks`;
   return shell(renderToString(<SavedPage {...props} />), {
     title,
@@ -1243,7 +1244,7 @@ export function renderAccountPage(
   opts?: { wide?: boolean },
 ): string {
   const nextAmp = next ? `&next=${encodeURIComponent(next)}` : '';
-  const nav = ['en', 'es', 'fr'].map((l) => ({ href: `${path}?lang=${l}${nextAmp}`, label: l === 'en' ? 'English' : l === 'es' ? 'Español' : 'Français', current: l === lang }));
+  const nav = SUPPORTED_LANGS.map((l) => ({ href: `${path}?lang=${l}${nextAmp}`, label: l === 'en' ? 'English' : l === 'es' ? 'Español' : 'Français', current: l === lang }));
   return shell(`<style>${ACCOUNT_CSS}</style><main id="main" class="acct${opts?.wide ? ' acct-capture' : ''}">${bodyHtml}</main>`, { title: `${title} - 2yolks`, noindex: true, lang, nav, currentPath: path });
 }
 
