@@ -557,13 +557,26 @@ export function renderHubPage(
     { '@type': 'ListItem', position: opts.parentLabel && opts.parentPath ? 3 : 2, name: props.title, item: canonicalUrl },
   ];
   const breadcrumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs };
+  const personLd = props.kind === 'cook'
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': 'ProfilePage',
+        url: canonicalUrl,
+        mainEntity: {
+          '@type': 'Person',
+          name: props.title,
+          description: props.intro,
+          url: canonicalUrl,
+        },
+      }]
+    : [];
   return shell(renderToString(<HubPage {...props} />), {
     title,
     nav: opts.nav,
     lang,
     currentPath: opts.canonicalPath,
     alternates: staticAlternates(origin, opts.canonicalPath),
-    jsonLd: [listLd, breadcrumbLd],
+    jsonLd: [listLd, breadcrumbLd, ...personLd],
     noindex: props.recipes.length === 0,
     og: {
       type: 'website',
