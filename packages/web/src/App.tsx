@@ -1219,7 +1219,7 @@ export function RecipeView({
       </header>
       {page.heroImage ? (
         <figure className="hero-image">
-          <img src={page.heroImage.url.replace(/^https?:\/\/[^/]+/, '')} alt={page.locale.title} loading="lazy" />
+          <img src={page.heroImage.url.replace(/^https?:\/\/[^/]+/, '')} alt={page.locale.title} fetchPriority="high" />
           {page.heroImage.style === 'illustration' ? <figcaption>{t.imageIllustrationNote}</figcaption> : null}
         </figure>
       ) : null}
