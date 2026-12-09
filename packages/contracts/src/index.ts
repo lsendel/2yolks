@@ -757,12 +757,14 @@ export interface ParsedIngredient {
   qtyEnd: number | null;
   /** Everything after the quantity: unit, name, notes. */
   rest: string;
+  /** The leading number exactly as written when it is a decimal ("1.4", "1,4"). */
+  qtyText?: string;
 }
 
 export function parseIngredient(text: string): ParsedIngredient {
   const fracChars = Object.keys(UNICODE_FRACTIONS).join('');
   // number forms: mixed "1 1/2", fraction "1/2", unicode glyph, decimal, int
-  const num = `(?:\\d+\\s+)?\\d+/\\d+|\\d+(?:\\.\\d+)?|[${fracChars}]`;
+  const num = `(?:\\d+\\s+)?\\d+/\\d+|\\d+(?:\\.\\d+|,\\d{1,2}(?!\\d))?|[${fracChars}]`;
   const re = new RegExp(`^\\s*(${num})(?:\\s*(?:-|\\u2013)\\s*(${num}))?\\s*(.*)$`);
   const m = re.exec(text);
   if (!m) return { qty: null, qtyEnd: null, rest: text.trim() };
@@ -775,12 +777,13 @@ export function parseIngredient(text: string): ParsedIngredient {
       return d === 0 ? null : Number(frac[1]) / d;
     }
     if (s in UNICODE_FRACTIONS) return UNICODE_FRACTIONS[s]!;
-    const n = Number(s);
+    const n = Number(s.replace(',', '.'));
     return Number.isFinite(n) ? n : null;
   };
   const qty = parse(m[1]!);
   const qtyEnd = m[2] ? parse(m[2]) : null;
-  return { qty, qtyEnd, rest: (m[3] ?? '').trim() };
+  const qtyText = !m[2] && /^\d+[.,]\d+$/.test(m[1]!) ? m[1]! : undefined;
+  return { qty, qtyEnd, rest: (m[3] ?? '').trim(), ...(qtyText ? { qtyText } : {}) };
 }
 
 /** The serving scaler only rescales each ingredient's leading number. It is

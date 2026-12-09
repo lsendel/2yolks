@@ -67,3 +67,18 @@ describe('step duration rendering', () => {
     expect(renderStep('Bake at {t:350F} for {d:45m}.', [], 'fr', 'metric')).toBe('Bake at 177°C for 45 min.');
   });
 });
+
+describe('dual-unit lines stay as written', () => {
+  it('keeps "1.4 kg / 3 lb ..." verbatim instead of rewriting the decimal as a fraction', () => {
+    expect(renderIngredient('1.4 kg / 3 lb de camotes (unos 4 grandes)', 'es', 'metric'))
+      .toBe('1.4 kg / 3 lb de camotes (unos 4 grandes)');
+    expect(renderIngredient('1.4 kg / 3 lb de camotes (unos 4 grandes)', 'en', 'us'))
+      .toBe('1.4 kg / 3 lb de camotes (unos 4 grandes)');
+    expect(renderIngredient('1.4 L / 6 tazas de caldo de res o pollo bajo en sodio', 'es', 'metric'))
+      .toBe('1.4 L / 6 tazas de caldo de res o pollo bajo en sodio');
+  });
+  it('parses and preserves a decimal comma ("1,4 kg / 3 lb ...")', () => {
+    expect(renderIngredient('1,4 kg / 3 lb de patates douces (environ 4 grosses)', 'fr', 'metric'))
+      .toBe('1,4 kg / 3 lb de patates douces (environ 4 grosses)');
+  });
+});
