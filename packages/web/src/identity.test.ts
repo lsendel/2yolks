@@ -60,6 +60,21 @@ describe('After hours discovery',()=>{
   expect(html).toContain('class="related-recipes"');
   expect(html).toContain('Second recipe');
  });
+ it('renders the hero image eager with high fetch priority (LCP), never lazy',()=>{
+  const html=renderRecipe(
+   {
+    recipe:{id:'h1',sourceId:'s1',originCountry:'us',imageKey:null,createdAt:'2026-11-01',category:'mains'},
+    locale:{recipeId:'h1',country:'us',lang:'en',title:'Hero Dish',slug:'hero-dish',intro:'',ingredientsJson:'["1 x"]',stepsJson:'["Do."]',status:'published'},
+    source:{id:'s1',name:'2yolks',url:'/about',license:'CC0-1.0',clearedAt:'2026-11-01',notes:null},
+    heroImage:{url:'https://2yolks.com/img/recipe/abc123',style:'photo'},
+   },
+   [{hreflang:'en-US',href:'https://2yolks.com/us/recipes/hero-dish'}],
+  );
+  const hero=/<figure class="hero-image">[\s\S]*?<\/figure>/.exec(html)?.[0] ?? '';
+  expect(hero).toContain('<img');
+  expect(hero).toContain('fetchPriority="high"');
+  expect(hero).not.toContain('loading=');
+ });
 });
 
 import { THEME_CLIENT_SCRIPT, GLOBAL_CHROME_SCRIPT, CAPTURE_CLIENT_SCRIPT, DISCOVERY_CLIENT_SCRIPT, RECIPE_CLIENT_SCRIPT } from './clientScript';
