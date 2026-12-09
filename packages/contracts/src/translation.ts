@@ -3,8 +3,9 @@
 // caller; with none, every request is refused. Whatever a provider returns is
 // only ever a DRAFT: machine method, no reviewer, never published here.
 import { checkTranslation, checkAllergens, checkStructuredTranslation, ingredientText, type IngredientEntry } from './units';
+import { SUPPORTED_LANGS } from './languages';
 
-export const TRANSLATION_LANGS = ['en', 'es', 'fr'] as const;
+export const TRANSLATION_LANGS = SUPPORTED_LANGS;
 export type TranslationLang = (typeof TRANSLATION_LANGS)[number];
 
 export interface TranslationSource {
