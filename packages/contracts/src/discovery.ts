@@ -1,4 +1,5 @@
 import type { RecipeCategorySlug } from './index';
+import { normalizeLang, isSupportedLang } from './languages';
 import { categoryLabel } from './index';
 
 export const SEARCH_PAGE_SIZE = 24;
@@ -567,7 +568,7 @@ export function availableCuisines(
     const slug = resolveCuisineSlug(effectiveOriginCode(r));
     if (slug) counts.set(slug, (counts.get(slug) ?? 0) + 1);
   }
-  const l = lang === 'es' || lang === 'fr' ? lang : 'en';
+  const l = normalizeLang(lang);
   return [...counts.entries()]
     .map(([slug, count]) => ({
       slug,
@@ -605,7 +606,7 @@ function scoreMatches<T extends SearchableRecipe>(
     const title = normSearchText(rec.title);
     const cat = normSearchText(categoryLabel(rec.category, lang) ?? '');
     const cuisineSlug = resolveCuisineSlug(effectiveOriginCode(rec));
-    const cuisineLabel = cuisineSlug ? normSearchText(CUISINES[cuisineSlug]!.title[lang === 'es' || lang === 'fr' ? lang : 'en']) : '';
+    const cuisineLabel = cuisineSlug ? normSearchText(CUISINES[cuisineSlug]!.title[normalizeLang(lang)]) : '';
     const body = normSearchText(`${rec.ingredients ?? ''} ${rec.intro ?? ''}`);
 
     let titleMatchesAll = true;
@@ -797,8 +798,8 @@ export function suggestCatalog<T extends SearchableRecipe>(
   recipeHref: (r: T) => string,
 ): SuggestResult {
   const qNorm = normSearchText(rawQ);
-  const lq = lang === 'es' || lang === 'fr' ? `?lang=${lang}` : '';
-  const l = lang === 'es' || lang === 'fr' ? lang : 'en';
+  const lq = isSupportedLang(lang) && lang !== 'en' ? `?lang=${lang}` : '';
+  const l = normalizeLang(lang);
 
   if (!qNorm) {
     return { recipes: [], categories: [], ingredients: [] };
