@@ -1,5 +1,5 @@
 import { analyticsConsentHtml } from './analyticsConsent';
-import { normalizeLang, SUPPORTED_LANGS } from '@2yolks/contracts';
+import { normalizeLang, SUPPORTED_LANGS, LANG_LABELS } from '@2yolks/contracts';
 import { renderToString } from 'react-dom/server';
 
 // Re-exported for the worker's JSON feed route (same per-recipe language
@@ -1244,7 +1244,7 @@ export function renderAccountPage(
   opts?: { wide?: boolean },
 ): string {
   const nextAmp = next ? `&next=${encodeURIComponent(next)}` : '';
-  const nav = SUPPORTED_LANGS.map((l) => ({ href: `${path}?lang=${l}${nextAmp}`, label: l === 'en' ? 'English' : l === 'es' ? 'Español' : 'Français', current: l === lang }));
+  const nav = SUPPORTED_LANGS.map((l) => ({ href: `${path}?lang=${l}${nextAmp}`, label: LANG_LABELS[l], current: l === lang }));
   return shell(`<style>${ACCOUNT_CSS}</style><main id="main" class="acct${opts?.wide ? ' acct-capture' : ''}">${bodyHtml}</main>`, { title: `${title} - 2yolks`, noindex: true, lang, nav, currentPath: path });
 }
 
