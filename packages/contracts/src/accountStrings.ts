@@ -1,3 +1,4 @@
+import { SUPPORTED_LANGS } from './languages';
 // Account UI strings (sign-in, drafts, submit/remove) in every supported UI
 // language. The public recipe-reading experience uses uiStrings(); the
 // private account experience uses these. Keep placeholders as {name} tokens;
@@ -863,7 +864,7 @@ const fr: AccountStrings = {
 
 const ACCOUNT_STRINGS: Record<string, AccountStrings> = { en, es, fr };
 
-export const ACCOUNT_LANGS = ['en', 'es', 'fr'] as const;
+export const ACCOUNT_LANGS = SUPPORTED_LANGS;
 export type AccountLang = (typeof ACCOUNT_LANGS)[number];
 
 export function isAccountLang(v: unknown): v is AccountLang {
