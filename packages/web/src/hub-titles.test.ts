@@ -34,6 +34,15 @@ describe('hub and search page titles (TITLE_LENGTH)', () => {
     expect(h2).toBeGreaterThan(-1);
     expect(h3).toBeGreaterThan(h2);
   });
+  it('cook hubs carry Person markup; category hubs do not (ENTITY_MARKUP)', () => {
+    const cook = renderHubPage({ ...HUB, kind: 'cook', slug: 'sam-t', title: 'Sam T', lang: 'en' }, { canonicalPath: '/cooks/sam-t' });
+    expect(cook).toContain('"@type":"ProfilePage"');
+    expect(cook).toContain('"@type":"Person"');
+    expect(cook).toContain('"name":"Sam T"');
+    const cat = renderHubPage({ ...HUB, lang: 'en' }, { canonicalPath: '/recipes/dumplings' });
+    expect(cat).not.toContain('"@type":"Person"');
+    expect(cat).not.toContain('ProfilePage');
+  });
   it('search titles are descriptive in en and es, fr unchanged', () => {
     const result = { items: [], allMatched: [], total: 0, page: 1, pageSize: 24, totalPages: 0, usedFuzzy: false, suggestions: [], unfilteredCount: 0, activeFilterCount: 0 };
     expect(renderSearchPage({ lang: 'en', query: {}, result, cuisines: [], categories: [] })).toContain('<title>Search and filter recipes - 2yolks</title>');
