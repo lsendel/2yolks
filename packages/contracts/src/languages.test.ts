@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SUPPORTED_LANGS, isSupportedLang, normalizeLang } from './languages';
+import { SUPPORTED_LANGS, LANG_LABELS, isSupportedLang, normalizeLang } from './languages';
 import { TRANSLATION_LANGS } from './translation';
 import { ACCOUNT_LANGS } from './accountStrings';
 
@@ -16,5 +16,9 @@ describe('language registry', () => {
     for (const v of ['it', 'pt', 'EN', '', undefined, null, 5, 'es-US']) expect(normalizeLang(v)).toBe('en');
     expect(isSupportedLang('fr')).toBe(true);
     expect(isSupportedLang('de')).toBe(false);
+  });
+  it('has a display label for every supported language', () => {
+    for (const l of SUPPORTED_LANGS) expect(LANG_LABELS[l]).toBeTruthy();
+    expect(LANG_LABELS).toEqual({ en: 'English', es: 'Español', fr: 'Français' });
   });
 });
