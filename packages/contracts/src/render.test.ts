@@ -51,6 +51,36 @@ describe('metric output uses decimals, not fractions', () => {
   });
 });
 
+describe('it/pt-PT unit rendering (groundwork: labels, joins, aliases)', () => {
+  it('it: aliases, plural labels and di/d\u2019 joins', () => {
+    expect(splitUnit('tazze di farina')?.unit).toBe('cup');
+    expect(splitUnit('cucchiai di zucchero')?.unit).toBe('tbsp');
+    expect(splitUnit('cucchiaini di sale')?.unit).toBe('tsp');
+    expect(splitUnit('grammi di burro')?.unit).toBe('g');
+    expect(renderIngredient('2 tazze di farina', 'it', 'metric')).toBe('475 ml di farina');
+    expect(renderIngredient({ ref: 's', qty: 2, name: 'sale', unit: 'tsp' } as any, 'it', 'us')).toBe('2 cucchiaini di sale');
+    expect(renderIngredient({ ref: 's', qty: 2, name: 'sale', unit: 'tsp' } as any, 'it', 'metric')).toBe('10 ml di sale');
+    expect(renderIngredient({ ref: 'o', qty: 1, name: 'olio', unit: 'tbsp' } as any, 'it', 'us')).toBe('1 cucchiaio d\u2019olio');
+    expect(renderIngredient({ ref: 'p', qty: 1, name: 'pane gi\u00e0 affettato', unit: 'cup' } as any, 'it', 'us')).toBe('1 tazza di pane gi\u00e0 affettato');
+  });
+  it('pt-PT: aliases, plural labels and de joins', () => {
+    expect(splitUnit('ch\u00e1venas de farinha')?.unit).toBe('cup');
+    expect(splitUnit('gramas de manteiga')?.unit).toBe('g');
+    expect(renderIngredient('2 ch\u00e1venas de farinha', 'pt', 'metric')).toBe('475 ml de farinha');
+    expect(renderIngredient({ ref: 'a', qty: 2, name: 'a\u00e7\u00facar', unit: 'tbsp' } as any, 'pt', 'us')).toBe('2 colheres de sopa de a\u00e7\u00facar');
+    expect(renderIngredient({ ref: 's', qty: 1, name: 'sal', unit: 'tsp' } as any, 'pt', 'us')).toBe('1 colher de ch\u00e1 de sal');
+    expect(renderIngredient({ ref: 'o', qty: 1, name: 'de oleo', unit: 'tbsp' } as any, 'pt', 'us')).toBe('1 colher de sopa de oleo');
+  });
+  it("ambiguous 'colher' alone stays unmapped", () => {
+    expect(splitUnit('colher de sopa de mel')).toBeNull();
+  });
+  it('written-out it/pt cup words pluralize like taza/tasse', () => {
+    expect(renderIngredient('2 tazza farina', 'it', 'us')).toBe('2 tazze farina');
+    expect(renderIngredient('2 ch\u00e1vena farinha', 'pt', 'us')).toBe('2 ch\u00e1venas farinha');
+    expect(renderIngredient('1 tazza farina', 'it', 'us')).toBe('1 tazza farina');
+  });
+});
+
 describe('structured rows keep localized wording', () => {
   it('es: spelled-out unit and "de"', () => {
     const e = { ref: 'sal', qty: 2, name: 'sal', unit: 'tsp', note: 'y más al gusto' } as any;
