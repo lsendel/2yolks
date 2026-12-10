@@ -1445,6 +1445,13 @@ describe('recipes.set_credit (guarded credit rename)', () => {
     expect(denied.isError).toBe(true);
   });
 
+  it('caps the id list at 50 (D1 100 bound-parameter limit on the shared-source check)', async () => {
+    const tooMany = Array.from({ length: 51 }, (_, i) => `id${i}`);
+    const r = await toolCall(ADMIN_KEY, 'recipes.set_credit', { ids: tooMany, authorName: 'Sam T' });
+    expect(r.isError).toBe(true);
+    expect(JSON.stringify(r.data)).toContain('1-50');
+  });
+
   it('dry run changes nothing and returns the snapshot', async () => {
     const { id } = await liveRecipe('Dry Pasta');
     const before = await state(id);
