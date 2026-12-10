@@ -1,4 +1,5 @@
 import type { RecipePage, IngredientEntry, DietTag, DifficultyLevel, TimeBucket, SearchQuery, SearchResult, PantryMatchInfo } from '@2yolks/contracts';
+import { normalizeLang, SUPPORTED_LANGS, LANG_LABELS } from '@2yolks/contracts';
 import {
   SCALE_MULTIPLIERS,
   defaultUnitSystem,
@@ -623,7 +624,7 @@ export function groupRecipes(rows: RecipeRow[], country: string): RecipeGroup[] 
   return groups.sort((a, b) => a.primary.title.localeCompare(b.primary.title));
 }
 
-const LANG_NAMES: Record<string, string> = { en: 'English', es: 'Español', fr: 'Français' };
+const LANG_NAMES: Record<string, string> = LANG_LABELS;
 
 export function RecipeCard({
   group,
@@ -772,7 +773,7 @@ export function Home({ recipes, lang = 'en', activeCategory = null, currentCount
       {langNotice ? (
         <p className="lang-notice" role="status">
           {d.langNotice}
-          {(['en', 'es', 'fr'] as const).filter((l) => l !== lang).map((l) => (
+          {SUPPORTED_LANGS.filter((l) => l !== lang).map((l) => (
             <a key={l} className="chip" hrefLang={l} href={`/?lang=${l}`}>
               {LANG_NAMES[l]}
             </a>
@@ -1735,7 +1736,7 @@ export function SearchPage({ lang, query, result, cuisines, categories, savedIds
   const langAmp = lang === 'en' ? '' : `lang=${lang}&`;
   const haveList = query.have ?? [];
   const haveNorm = new Set(haveList.map((h) => h.toLowerCase()));
-  const lKey = lang === 'es' || lang === 'fr' ? lang : 'en';
+  const lKey = normalizeLang(lang);
   const pills: { label: string; removeHref: string }[] = [];
   if (query.cat) {
     pills.push({ label: `${s.catLabel}: ${categoryLabel(query.cat, lang) ?? query.cat}`, removeHref: buildSearchHref(lang, { ...query, cat: null, page: 1 }) });

@@ -134,6 +134,8 @@ export const LOCALES: Readonly<Record<string, readonly string[]>> = {
   mx: ['es', 'en', 'fr'],
 };
 
+export * from './languages';
+
 export function localesFor(countryCode: string): readonly string[] {
   return LOCALES[countryCode.toLowerCase()] ?? [];
 }
